@@ -16,6 +16,11 @@ so it's a personal high-score table: a run only counts if it ended by 10 wrong k
 and the player taps POST SCORE on the hazed screen. Names are auto-generated and editable. All storage goes through
 `Board.list` / `Board.submit` in `js/app.js`, so a shared online board could replace them later.
 
+## Updating the live site
+
+`index.html` loads CSS/JS with a `?v=N` tag (e.g. `css/style.css?v=3`). When you change `css/` or `js/` files, bump that number
+in `index.html` so browsers fetch the new files instead of a cached copy (GitHub Pages caches for ~10 minutes).
+
 ## Layout
 
 ```
