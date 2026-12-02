@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 112">
+  <!-- Chaz, attack pose: fists. Angry face, arms replaced by huge brass-knuckle fists. -->
+  <!-- ===== long skinny hairy legs, tube socks, sneakers ===== -->
+  <g class="legs">
+    <path d="M31 73 Q28.5 89 30.5 104 M49 73 Q51.5 89 49.5 104" stroke="#2b2833" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M31 73 Q28.5 89 30.5 104 M49 73 Q51.5 89 49.5 104" stroke="#f0d6c2" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- knobbly knees -->
+    <circle cx="29.6" cy="90" r="2.4" fill="#f0d6c2" stroke="#2b2833" stroke-width="1.2"/>
+    <circle cx="50.4" cy="90" r="2.4" fill="#f0d6c2" stroke="#2b2833" stroke-width="1.2"/>
+    <!-- leg hair, lots of it -->
+    <g stroke="#3a2a22" stroke-width=".8" fill="none" stroke-linecap="round">
+      <path d="M28.6 80 l-2 -.8 M28.3 83 l-2.2 -.4 M28 86 l-2 -1 M27.6 93 l-2.2 -.6 M27.8 96 l-2 -1"/>
+      <path d="M32.6 81 l2 -.8 M32.4 84.5 l2 -.6 M32 94 l2 -.8 M32.2 97 l2 -.6"/>
+      <path d="M51.4 80 l2 -.8 M51.7 83 l2.2 -.4 M52 86 l2 -1 M52.4 93 l2.2 -.6 M52.2 96 l2 -1"/>
+      <path d="M47.4 81 l-2 -.8 M47.6 84.5 l-2 -.6 M48 94 l-2 -.8 M47.8 97 l-2 -.6"/>
+    </g>
+    <!-- tube socks: white with a red + blue stripe -->
+    <path d="M28 98 h5.4 l.2 7 h-5.6z M46.6 98 h5.4 l-.2 7 h-5.4z" fill="#fff" stroke="#2b2833" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M28.2 99.6 h5.2 M46.8 99.6 h5.2" stroke="#d7263d" stroke-width="1.2"/>
+    <path d="M28.2 101.4 h5.2 M46.8 101.4 h5.2" stroke="#2c5d9e" stroke-width="1.2"/>
+    <!-- big white sneakers -->
+    <path d="M33.6 104.5 Q34 110 30 110.5 L22 110.5 Q19 110.4 20 107.6 Q22 104.6 28 104.5Z" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M46.4 104.5 Q46 110 50 110.5 L58 110.5 Q61 110.4 60 107.6 Q58 104.6 52 104.5Z" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M20.4 109 h12.6 M47 109 h12.6" stroke="#d7263d" stroke-width="1.3"/>
+  </g>
+  <!-- ===== the keycap body ===== -->
+  <rect x="13" y="22" width="54" height="52" rx="10" fill="#a39d90" stroke="#2b2833" stroke-width="2.4"/>
+  <rect x="17" y="24" width="46" height="41" rx="8" fill="#e8e4da" stroke="#2b2833" stroke-width="1.6"/>
+  <path d="M21 28.5 q19 -3 38 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+
+  <!-- ===== coach getup: big gut in a white track top, chest + side hair, whistle on a red cord, towel ===== -->
+  <g class="coach">
+    <!-- hairy shoulders -->
+    <g stroke="#3a2a22" stroke-width=".9" fill="none" stroke-linecap="round">
+      <path d="M14 26 l-1.6 -2 M16.5 24 l-1 -2.4 M19.5 22.6 l-.4 -2.4"/>
+      <path d="M66 26 l1.6 -2 M63.5 24 l1 -2.4 M60.5 22.6 l.4 -2.4"/>
+      <path d="M12.6 60 l-2 -.6 M12.6 63 l-2.2 -.2 M67.4 60 l2 -.6 M67.4 63 l2.2 -.2"/>
+    </g>
+    <!-- white coach shirt over the lower keycap -->
+    <path d="M13.2 58 H66.8 V64 Q66.8 73.8 57 73.8 H23 Q13.2 73.8 13.2 64 Z" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M16 59 V66 Q16 71 20 72.4 M64 59 V66 Q64 71 60 72.4" stroke="#d7263d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- V collar with chest hair spilling out -->
+    <path d="M30 60.5 L40 67 L50 60.5" fill="#e6c9b5" stroke="#2b2833" stroke-width="1.6" stroke-linejoin="round"/>
+    <g stroke="#3a2a22" stroke-width="1" fill="none" stroke-linecap="round">
+      <path d="M33 61.5 q1 -2 2 0 q1 -2 2 0"/><path d="M38 63 q1 -2 2 0 q1 -2 2 0"/><path d="M43 61.5 q1 -2 2 0 q1 -2 2 0"/>
+      <path d="M35.5 59 q.8 -1.8 1.6 0 M42.5 59 q.8 -1.8 1.6 0"/>
+    </g>
+    <!-- hairy sides -->
+    <g stroke="#3a2a22" stroke-width=".9" fill="none" stroke-linecap="round">
+      <path d="M12.6 40 l-2 -1 M12.6 44 l-2.2 -.6 M12.6 48 l-2 -1.2 M12.6 52 l-2.3 -.4 M12.6 56 l-2 -1"/>
+      <path d="M67.4 40 l2 -1 M67.4 44 l2.2 -.6 M67.4 48 l2 -1.2 M67.4 52 l2.3 -.4 M67.4 56 l2 -1"/>
+    </g>
+    <!-- whistle on a red cord -->
+    <path d="M31 61 Q35 69 44 70.5" stroke="#d7263d" stroke-width="1.3" fill="none"/>
+    <rect x="43" y="68.5" width="8" height="5" rx="2.4" fill="#c7ced8" stroke="#2b2833" stroke-width="1.2"/>
+    <rect x="50" y="69.4" width="3.4" height="2.4" rx=".8" fill="#c7ced8" stroke="#2b2833" stroke-width="1"/>
+    <circle cx="46.2" cy="71" r="1.1" fill="#2b2833"/>
+    <!-- towel slung over his shoulder -->
+    <path d="M15 24 Q9 26 8 36 L6.5 58 Q9 60.5 13 59 L14.5 38 Q15.5 30 20 27Z" fill="#ffffff" stroke="#2b2833" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M7 52 L13.6 51.4 M6.8 55 L13.4 54.4" stroke="#2c5d9e" stroke-width="1.4"/>
+    <path d="M9 30 q2 3 1 8 M11 42 q1 3 0 6" stroke="#c9d1db" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- red-faced -->
+  <ellipse cx="25" cy="50" rx="5" ry="2.6" fill="#ff5a5a" opacity=".45"/>
+  <ellipse cx="55" cy="50" rx="5" ry="2.6" fill="#ff5a5a" opacity=".45"/>
+  <!-- brows in a hard V -->
+  <path d="M22 33 L36 38.5" stroke="#2b2833" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M58 33 L44 38.5" stroke="#2b2833" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- narrowed glaring eyes -->
+  <path d="M24 42 q5 -3.4 10 0 q-5 3 -10 0z" fill="#fff" stroke="#2b2833" stroke-width="1.3"/>
+  <path d="M46 42 q5 -3.4 10 0 q-5 3 -10 0z" fill="#fff" stroke="#2b2833" stroke-width="1.3"/>
+  <circle cx="30" cy="42" r="1.4" fill="#2b2833"/><circle cx="50" cy="42" r="1.4" fill="#2b2833"/>
+  <!-- popping vein -->
+  <g stroke="#c4374a" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M52 27.5 q2 2 0 4"/><path d="M56.5 27.5 q-2 2 0 4"/></g>
+  <!-- gritted teeth -->
+  <rect x="27" y="51" width="26" height="9" rx="3" fill="#fff" stroke="#2b2833" stroke-width="1.8"/>
+  <path d="M27.5 55.5 h25 M32 51.5 v8 M37 51.5 v8 M42 51.5 v8 M47 51.5 v8" stroke="#2b2833" stroke-width="1"/>
+  <!-- steam -->
+  <g fill="#f2eff8" stroke="#8d86a0" stroke-width="1" opacity=".9">
+    <path d="M9 22 q-3 -3 0 -6 q-2 -3 2 -5 q4 -1 4 3 q3 1 1 5 q-2 3 -7 3z"/>
+    <path d="M71 22 q3 -3 0 -6 q2 -3 -2 -5 q-4 -1 -4 3 q-3 1 -1 5 q2 3 7 3z"/>
+  </g>
+  <!-- red bandana tied under the cap -->
+  <g class="bandana">
+    <path d="M17.5 31.5 Q40 25.5 62.5 31.5 L62 36 Q40 30.5 18 36Z" fill="#d7263d" stroke="#2b2833" stroke-width="1.6" stroke-linejoin="round"/>
+    <g fill="#fff" opacity=".9"><circle cx="26" cy="32.6" r=".9"/><circle cx="34" cy="31" r=".9"/><circle cx="46" cy="31" r=".9"/><circle cx="54" cy="32.6" r=".9"/><path d="M39 31.6 q1 -1.4 2 0 q-1 1.2 -2 0z"/></g>
+    <path d="M62 33 l7 -3 l-1.5 4.5 z M62 34.5 l6 3.5 l-4.8 1.4 z" fill="#d7263d" stroke="#2b2833" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="62.5" cy="33.8" r="1.8" fill="#b51d31" stroke="#2b2833" stroke-width="1.1"/>
+  </g>
+  <!-- thin, sad combover (no cap) -->
+  <g class="hair" fill="none" stroke-linecap="round">
+    <path d="M18 29 Q28 15.5 58 21.5 M20 28 Q33 16.5 60.5 24 M22.5 27 Q37 18.5 62 27.5 M17 31 Q22 21 34 18.5" stroke="#2b2833" stroke-width="2"/>
+    <path d="M18 29 Q28 15.5 58 21.5 M20 28 Q33 16.5 60.5 24 M22.5 27 Q37 18.5 62 27.5 M17 31 Q22 21 34 18.5" stroke="#7a5c44" stroke-width="1"/>
+    <path d="M41 18.6 q-1.5 -6 3 -9 M47 19.4 q2 -5 6.5 -5.5 M36 18.8 q-3 -4 -1 -8" stroke="#7a5c44" stroke-width=".9"/>
+    <path d="M14.5 33 q-2.5 -3 -.5 -6.5 M65.5 33 q2.5 -3 .5 -6.5" stroke="#7a5c44" stroke-width="1"/>
+  </g>
+  <!-- ===== oversized fists (fists) ===== -->
+  <path d="M16 52 L16 40" stroke="#2b2833" stroke-width="10" stroke-linecap="round"/><path d="M16 52 L16 40" stroke="#e9dccb" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="52" r="5.5" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.6"/>
+  <g transform="translate(15 30) rotate(-8) scale(1.0)">
+    <rect x="-12" y="-10" width="24" height="20" rx="7" fill="#e9dccb" stroke="#2b2833" stroke-width="2"/>
+    <circle cx="-8.2" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="-2.8" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="2.8" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="8.2" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <path d="M-5.5 -6 v8 M0 -6 v9 M5.5 -6 v8" stroke="#b9a58e" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M-12 3 q8 6 15 1" stroke="#2b2833" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <path d="M-12 3 q8 6 15 1" stroke="#e9dccb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M-9 -13 l-.6 -2 M-3 -13.4 l0 -2 M3 -13.4 l0 -2 M9 -13 l.6 -2" stroke="#3a2a22" stroke-width=".8" stroke-linecap="round"/>
+    <rect x="-13" y="-7.4" width="26" height="6.4" rx="3" fill="#f2c233" stroke="#6b4e00" stroke-width="1.5"/>
+    <circle cx="-8.2" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="-2.8" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="2.8" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="8.2" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <path d="M-11 -6.6 h22" stroke="#fff4b8" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+  <path d="M64 52 L64 40" stroke="#2b2833" stroke-width="10" stroke-linecap="round"/><path d="M64 52 L64 40" stroke="#e9dccb" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="52" r="5.5" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.6"/>
+  <g transform="translate(65 30) rotate(8) scale(1.0)">
+    <rect x="-12" y="-10" width="24" height="20" rx="7" fill="#e9dccb" stroke="#2b2833" stroke-width="2"/>
+    <circle cx="-8.2" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="-2.8" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="2.8" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <circle cx="8.2" cy="-8.5" r="3.6" fill="#f1e5d4" stroke="#2b2833" stroke-width="1.6"/>
+    <path d="M-5.5 -6 v8 M0 -6 v9 M5.5 -6 v8" stroke="#b9a58e" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M-12 3 q8 6 15 1" stroke="#2b2833" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <path d="M-12 3 q8 6 15 1" stroke="#e9dccb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M-9 -13 l-.6 -2 M-3 -13.4 l0 -2 M3 -13.4 l0 -2 M9 -13 l.6 -2" stroke="#3a2a22" stroke-width=".8" stroke-linecap="round"/>
+    <rect x="-13" y="-7.4" width="26" height="6.4" rx="3" fill="#f2c233" stroke="#6b4e00" stroke-width="1.5"/>
+    <circle cx="-8.2" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="-2.8" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="2.8" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <circle cx="8.2" cy="-4.2" r="1.7" fill="#9a7200"/>
+    <path d="M-11 -6.6 h22" stroke="#fff4b8" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+</svg>

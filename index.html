@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotkey Hazing</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Bungee&family=Graduate&family=Yellowtail&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-tier="0" data-rage="0">
+  <div id="grime" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <!-- water stains / tide marks -->
+      <g fill="none" stroke="rgba(120,96,60,.18)" stroke-width="3"><path d="M180 0 q40 120 -10 220 q-30 70 30 130"/><path d="M1250 0 q-30 90 20 170 q30 60 -20 120"/></g>
+      <g fill="rgba(150,120,70,.10)"><path d="M150 0 h90 q30 140 -20 240 q-20 60 10 120 q-60 -40 -70 -150 q-30 -100 -10 -210z"/><path d="M1220 0 h80 q-10 100 20 180 q10 70 -30 110 q-40 -60 -50 -140 q-30 -80 -20 -150z"/></g>
+      <!-- mildew in the top corners -->
+      <g fill="rgba(70,90,60,.14)"><circle cx="0" cy="0" r="160"/><circle cx="60" cy="40" r="70"/><circle cx="1440" cy="0" r="140"/><circle cx="1390" cy="50" r="60"/></g>
+      <!-- rust drips from old fixtures -->
+      <g fill="rgba(140,70,30,.38)"><rect x="420" y="0" width="6" height="140" rx="3"/><rect x="432" y="0" width="4" height="90" rx="2"/><rect x="980" y="0" width="7" height="170" rx="3.5"/><rect x="994" y="0" width="4" height="110" rx="2"/></g>
+      <g fill="rgba(110,60,25,.5)"><circle cx="423" cy="140" r="5"/><circle cx="983" cy="170" r="5"/></g>
+      <!-- a few missing tiles (dark gaps showing old adhesive) -->
+      <g fill="#7c7466" stroke="#4d473e" stroke-width="2"><rect x="56" y="160" width="54" height="38"/><rect x="1344" y="240" width="54" height="38"/><rect x="784" y="40" width="54" height="38"/></g>
+      <g stroke="rgba(40,35,28,.45)" stroke-width="2"><path d="M60 170 l46 20 M70 194 l30 -24 M1350 250 l40 22 M790 50 l44 18"/></g>
+      <!-- cracked tiles -->
+      <g fill="none" stroke="rgba(40,48,60,.45)" stroke-width="1.6" stroke-linecap="round"><path d="M300 120 l18 14 l-6 16 l20 10 M318 134 l22 -8"/><path d="M1120 320 l-14 18 l10 12 l-18 16 M1106 338 l-20 -6"/><path d="M620 200 l10 22 l18 4 M630 222 l-8 16"/><path d="M1300 80 l12 16 l-10 14"/><path d="M90 400 l20 10 l6 18"/></g>
+      <!-- grimy handprints and scuffs -->
+      <g fill="rgba(60,50,40,.10)"><ellipse cx="1180" cy="460" rx="40" ry="16" transform="rotate(-12 1180 460)"/><ellipse cx="250" cy="480" rx="60" ry="14" transform="rotate(8 250 480)"/></g>
+    </svg>
+  </div>
+  <div id="decor" aria-hidden="true">
+    <div class="wains"></div>
+    <!-- worn wood: scuffs, gouges, dark stains, nail heads, varnish worn off -->
+    <svg class="wood-wear" viewBox="0 0 1440 306" preserveAspectRatio="none">
+      <g fill="rgba(255,230,190,.08)"><rect x="200" y="30" width="160" height="260" rx="40"/><rect x="900" y="60" width="220" height="220" rx="60"/></g>
+      <g fill="rgba(30,15,5,.22)"><ellipse cx="640" cy="200" rx="70" ry="40"/><ellipse cx="1280" cy="140" rx="50" ry="70"/><ellipse cx="80" cy="250" rx="60" ry="30"/></g>
+      <g stroke="rgba(255,225,180,.35)" stroke-width="2" stroke-linecap="round" fill="none"><path d="M300 90 l90 30 M310 104 l60 20 M1000 200 l120 -30 M760 60 l40 60 M1180 250 l60 -10"/></g>
+      <g stroke="rgba(20,10,4,.5)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M520 120 q20 30 10 70 M1340 60 q-10 40 6 80 M150 140 l40 20"/></g>
+      <g fill="#2a1a0c"><circle cx="38" cy="40" r="3"/><circle cx="118" cy="40" r="3"/><circle cx="198" cy="40" r="3"/><circle cx="278" cy="40" r="3"/><circle cx="598" cy="40" r="3"/><circle cx="758" cy="40" r="3"/><circle cx="1078" cy="40" r="3"/><circle cx="1238" cy="40" r="3"/><circle cx="1398" cy="40" r="3"/></g>
+      <g fill="rgba(140,80,30,.4)"><circle cx="38" cy="46" r="3"/><circle cx="598" cy="47" r="2.5"/><circle cx="1238" cy="46" r="3"/></g>
+      <!-- a split plank -->
+      <path d="M1158 22 l6 40 l-4 30 l8 44 l-6 50" stroke="#1a0f08" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <!-- a plank kicked through: jagged hole, splinters -->
+    <svg class="broken" viewBox="0 0 90 130"><path d="M8 6 L30 0 L36 18 L52 4 L60 22 L82 10 L78 44 L88 60 L72 76 L80 104 L58 96 L48 126 L36 100 L14 112 L20 84 L2 70 L16 50 L4 30Z" fill="#1a0f08" stroke="#2b1a0d" stroke-width="3" stroke-linejoin="round"/><path d="M30 0 L28 -14 M52 4 L56 -10 M82 10 L94 2 M88 60 L100 62 M80 104 L92 116 M48 126 L46 140 M14 112 L4 124 M2 70 L-12 72 M4 30 L-8 24" stroke="#c99060" stroke-width="3" stroke-linecap="round"/><path d="M26 40 q10 8 6 20 M58 48 q-6 12 4 22" stroke="#3a2412" stroke-width="2" fill="none"/></svg>
+    <svg class="broken2" viewBox="0 0 70 96"><path d="M10 4 L28 14 L40 0 L48 20 L66 18 L56 40 L68 58 L46 62 L50 90 L32 74 L16 92 L18 64 L0 54 L14 36Z" fill="#1a0f08" stroke="#2b1a0d" stroke-width="3" stroke-linejoin="round"/><path d="M40 0 L44 -12 M66 18 L78 14 M68 58 L80 64 M50 90 L54 102 M16 92 L8 104 M0 54 L-12 52" stroke="#c99060" stroke-width="3" stroke-linecap="round"/><path d="M40 30 q6 4 10 0" stroke="#a50f1f" stroke-width="3" fill="none"/></svg>
+    <!-- a bloody smear dragged along the rail, dripping -->
+    <svg class="smear" viewBox="0 0 220 150"><path d="M4 18 Q60 6 120 16 Q170 24 214 12 L212 22 Q170 34 122 26 Q70 18 8 30Z" fill="#a50f1f" opacity=".85"/><path d="M40 24 v44 q0 8 4 0 v-40 M92 22 v80 q0 9 5 0 v-74 M150 28 v30 q0 7 4 0 v-26 M188 22 v60 q0 8 4 0 v-54" stroke="#a50f1f" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="44" cy="74" r="5" fill="#a50f1f"/><circle cx="97" cy="108" r="6" fill="#a50f1f"/><circle cx="192" cy="88" r="5" fill="#a50f1f"/></svg>
+    <svg class="splat1" viewBox="0 0 120 110"><g fill="#a50f1f" opacity=".8"><circle cx="60" cy="40" r="22"/><circle cx="30" cy="30" r="8"/><circle cx="92" cy="22" r="7"/><circle cx="96" cy="58" r="9"/><circle cx="24" cy="64" r="6"/><circle cx="60" cy="8" r="5"/><path d="M52 58 v40 q0 7 5 0 v-38 M70 56 v22 q0 6 4 0 v-20" stroke="#a50f1f" stroke-width="6" stroke-linecap="round"/></g></svg>
+    <!-- the bench: one leg snapped, seat cracked, blood on it -->
+    <svg class="bench" viewBox="0 0 980 76" preserveAspectRatio="none"><path d="M40 30 L60 76 M920 30 L940 76" stroke="#3d2412" stroke-width="16"/><path d="M40 30 L60 76 M920 30 L940 76" stroke="#7d4f2a" stroke-width="11"/><path d="M480 30 L470 60" stroke="#3d2412" stroke-width="16"/><path d="M480 30 L470 60" stroke="#7d4f2a" stroke-width="11"/><path d="M462 66 l-22 10 M478 62 l14 14" stroke="#c99060" stroke-width="4" stroke-linecap="round"/><path d="M0 14 H520 L532 22 L540 10 L552 20 L566 12 H980 V34 H560 L548 28 L540 38 L528 30 L516 36 H0Z" fill="#a87446" stroke="#3d2412" stroke-width="3" stroke-linejoin="round"/><path d="M0 24 H980" stroke="#7d4f2a" stroke-width="2" opacity=".6"/><path d="M160 14 q40 -8 80 4 q-30 10 -80 -4z M720 16 q30 -6 60 2" fill="#a50f1f" opacity=".85"/><path d="M200 34 v18 q0 6 4 0 v-16 M748 34 v12 q0 5 3 0 v-10" stroke="#a50f1f" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div id="flash"></div>
+  <div id="splat" aria-hidden="true"></div>
+  <div id="roam" aria-live="polite">
+    <div class="chad" id="chad" data-face="normal">
+      <span class="chaz-body" id="chaz-body"><img src="assets/chaz/chaz-normal.svg" alt="Chaz" class="chad-face" id="chad-face" /><span class="prop prop-arm a1" aria-hidden="true"><svg viewBox="0 0 64 26"><path d="M2 13 H30" stroke="#2b2833" stroke-width="15" stroke-linecap="round"/><path d="M2 13 H30" stroke="#fbfcfd" stroke-width="11" stroke-linecap="round"/><path d="M30 13 H44" stroke="#2b2833" stroke-width="12" stroke-linecap="round"/><path d="M30 13 H44" stroke="#f0d6c2" stroke-width="8" stroke-linecap="round"/><path d="M32 9 l1.5 -2 M36 9.5 l1.5 -2 M40 9 l1.5 -2 M34 17 l1.5 2 M38 17.5 l1.5 2" stroke="#3a2a22" stroke-width=".9" stroke-linecap="round"/><path d="M22 7 v12" stroke="#d7263d" stroke-width="2"/><rect x="43" y="2.5" width="19" height="21" rx="9" fill="#d7263d" stroke="#2b2833" stroke-width="2"/><path d="M47 6 q4 -2 8 1" stroke="#ff8a96" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40.5" y="8" width="5" height="10" rx="2" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.4"/></svg></span><span class="prop prop-arm a2" aria-hidden="true"><svg viewBox="0 0 64 26"><path d="M2 13 H30" stroke="#2b2833" stroke-width="15" stroke-linecap="round"/><path d="M2 13 H30" stroke="#fbfcfd" stroke-width="11" stroke-linecap="round"/><path d="M30 13 H44" stroke="#2b2833" stroke-width="12" stroke-linecap="round"/><path d="M30 13 H44" stroke="#f0d6c2" stroke-width="8" stroke-linecap="round"/><path d="M32 9 l1.5 -2 M36 9.5 l1.5 -2 M40 9 l1.5 -2 M34 17 l1.5 2 M38 17.5 l1.5 2" stroke="#3a2a22" stroke-width=".9" stroke-linecap="round"/><path d="M22 7 v12" stroke="#d7263d" stroke-width="2"/><rect x="43" y="2.5" width="19" height="21" rx="9" fill="#d7263d" stroke="#2b2833" stroke-width="2"/><path d="M47 6 q4 -2 8 1" stroke="#ff8a96" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40.5" y="8" width="5" height="10" rx="2" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.4"/></svg></span><span class="prop prop-leg" aria-hidden="true"><svg viewBox="0 0 26 64"><path d="M11 2 V46" stroke="#2b2833" stroke-width="10" stroke-linecap="round"/><path d="M11 2 V46" stroke="#f0d6c2" stroke-width="6.5" stroke-linecap="round"/><path d="M7.5 8 l-2.4 -.6 M7.5 14 l-2.4 -.8 M7.5 20 l-2.4 -.6 M14.5 11 l2.4 -.6 M14.5 17 l2.4 -.8 M14.5 25 l2.4 -.6 M7.5 28 l-2.4 -.6" stroke="#3a2a22" stroke-width=".9" stroke-linecap="round"/><path d="M6.5 36 h9 v10 h-9z" fill="#fff" stroke="#2b2833" stroke-width="1.4"/><path d="M6.6 38.5 h8.8" stroke="#d7263d" stroke-width="1.6"/><path d="M6.6 41.5 h8.8" stroke="#2c5d9e" stroke-width="1.6"/><path d="M5 46 Q5 56 10 57 H22 Q25.5 56.6 24.5 52.5 Q22 47.5 16 46.5Z" fill="#fbfcfd" stroke="#2b2833" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 55 h17.5" stroke="#d7263d" stroke-width="1.6"/></svg></span><span class="prop prop-rope" aria-hidden="true"><svg viewBox="0 0 100 150"><path d="M14 64 C 2 150, 98 150, 86 64" fill="none" stroke="#2b2833" stroke-width="4.2" stroke-linecap="round"/><path d="M14 64 C 2 150, 98 150, 86 64" fill="none" stroke="#d7263d" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="54" width="9" height="15" rx="3.5" fill="#2c5d9e" stroke="#2b2833" stroke-width="1.6"/><rect x="82" y="54" width="9" height="15" rx="3.5" fill="#2c5d9e" stroke="#2b2833" stroke-width="1.6"/></svg></span><span class="chaz-bat" aria-hidden="true"><svg viewBox="0 0 16 100"><path d="M8 98 q-3.2 0 -3.2 -3 v-1.5 q0 -2.5 1.6 -3 L5.6 54 Q3 30 2.2 12 Q2 2 8 2 Q14 2 13.8 12 Q13 30 10.4 54 L9.6 90.5 q1.6 .5 1.6 3 v1.5 q0 3 -3.2 3z" fill="#c98b4a" stroke="#2b2833" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 60 h4 M5.9 66 h4.2 M5.8 72 h4.4 M5.7 78 h4.6 M5.6 84 h4.8" stroke="#2b2833" stroke-width="2.6"/><path d="M5 10 q1 -5 4 -6" stroke="#f0c48c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M9 20 l2 3 M5 28 l2 -2 M10 36 l-1.5 3" stroke="#7a4c22" stroke-width="1" stroke-linecap="round"/></svg></span></span>
+      <div class="bubble"><span class="feedback" id="q-feedback"></span></div>
+    </div>
+  </div>
+  <div id="hazed" aria-hidden="true">
+    <img src="assets/chaz/chaz-jacked.svg" alt="" class="hz-chaz" />
+    <div class="hz-line" id="hz-line"></div>
+    <div class="hz-cry" aria-hidden="true">
+      <img src="assets/chaz/chaz-ragecry.svg" alt="" />
+      <span class="tear l"></span><span class="tear r"></span>
+      <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span>
+    </div>
+    <div class="hz-sub"><span class="hz-sub-a">10 STRIKES</span><span class="hz-sub-b">GAME RESET</span></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" class="logo" />
+      <div>
+        <div class="title">Hotkey <span class="hz-word hz-small">HAZING</span></div>
+        <div class="sub">IDE shortcut boot camp · Coach Chaz is watching</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-mute" class="cap sound" title="Sound on/off" aria-pressed="false"></button>
+    </div>
+    <nav class="views" role="tablist" aria-label="Screen">
+      <button data-view="play" class="tab play-btn active" role="tab" aria-selected="true"><span class="led"></span><span class="play-ico">▶</span> PLAY<span class="mode-arrow" aria-hidden="true"></span></button>
+      <button data-view="study" class="tab stats-btn" role="tab" aria-selected="false"><span class="led"></span><span class="stats-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 20.5 h18" stroke="#0b1424" stroke-width="2" stroke-linecap="round"/><path d="M5 20 L10.2 3.6 Q12 2.2 13.8 3.6 L19 20 Z" fill="#ff7a1a" stroke="#0b1424" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 9.2 H15.4 L16.6 13 H7.4 Z" fill="#fff6e6"/><path d="M6.6 15.6 H17.4 L18.2 18 H5.8 Z" fill="#fff6e6"/><path d="M11.2 4.6 L9.4 10" stroke="#ffc08a" stroke-width="1.2" stroke-linecap="round"/></svg></span> PRACTICE<span class="mode-arrow" aria-hidden="true"></span></button>
+      <button data-view="learn" class="tab learn-btn" role="tab" aria-selected="false"><span class="led"></span><span class="learn-ico">≡</span> PLAYBOOK<span class="mode-arrow" aria-hidden="true"></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-play">
+      <div class="hud">
+        <div class="stat"><i class="edge-pulse" aria-hidden="true"></i><span class="lbl">SCORE</span><span class="val" id="hud-score">0</span></div>
+        <div class="stat combo">
+          <i class="edge-pulse" aria-hidden="true"></i><span class="lbl">COMBO <span class="tier-name" id="hud-tier"></span></span>
+          <span class="val" id="hud-combo">0</span><span class="mult" id="hud-mult"></span>
+        </div>
+        <div class="stat record"><i class="edge-pulse" aria-hidden="true"></i><span class="lbl">HI-SCORE</span><span class="val" id="hud-rec-score">0</span><span class="rec-sub">best combo <b id="hud-rec-combo">0</b></span></div>
+      </div>
+
+      <div class="stage">
+        <div class="strike-plate" id="strike-spray" aria-live="polite"><span>STRIKES</span><b>0/10</b></div>
+        <div class="danger" id="danger"><span id="danger-text"></span></div>
+        <div class="card" id="card">
+          <i class="edge-pulse" aria-hidden="true"></i>
+          <div class="locker-door" aria-hidden="true"><span class="door-handle"></span><span class="door-num">07</span></div>
+          <svg class="card-wear" viewBox="0 0 820 380" preserveAspectRatio="none" aria-hidden="true">
+            <!-- rust blooming out of the inside corners -->
+            <g fill="#5a2a10" opacity=".55"><path d="M0 0 h70 q-20 14 -26 30 q-20 4 -28 26 q-10 4 -16 14Z"/><path d="M820 380 h-90 q24 -10 30 -28 q22 -6 30 -26 q14 -2 30 -14Z"/><path d="M820 0 v54 q-12 -10 -26 -8 q-6 -18 -24 -22 q-2 -14 -10 -24Z"/></g>
+            <g fill="#8a4a1e" opacity=".5"><circle cx="22" cy="20" r="7"/><circle cx="46" cy="10" r="4"/><circle cx="796" cy="360" r="8"/><circle cx="772" cy="372" r="4"/><circle cx="806" cy="14" r="5"/></g>
+            <!-- bent / caved-in bottom-left corner -->
+            <path d="M0 380 V310 l20 18 l8 22 l26 8 l16 22Z" fill="#0b0d11" stroke="#3a3f48" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M0 310 l20 18 l8 22 l26 8 l16 22" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>
+            <!-- crack running in from the top-left edge -->
+            <path d="M120 0 l8 16 l-6 12 l14 14 l-4 16" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- scratches and gouges along the sides -->
+            <g stroke="rgba(255,255,255,.14)" stroke-width="1.4" stroke-linecap="round"><path d="M10 150 l40 -12 M8 166 l30 -8 M780 120 l30 14 M776 138 l24 10 M300 372 l90 -8 M560 8 l80 6"/></g>
+            <!-- dents near the edges -->
+            <g><ellipse cx="796" cy="230" rx="22" ry="30" fill="rgba(255,255,255,.05)"/><ellipse cx="800" cy="236" rx="16" ry="22" fill="rgba(0,0,0,.35)"/><ellipse cx="420" cy="374" rx="40" ry="10" fill="rgba(0,0,0,.4)"/></g>
+          </svg>
+          <i class="hinge-bolt b1" aria-hidden="true"></i><i class="hinge-bolt b2" aria-hidden="true"></i><i class="hinge-bolt b3" aria-hidden="true"></i>
+          <div class="pop" id="pop"></div>
+          <div class="rep" id="q-rep"></div>
+          <div class="ask">PRESS THE SHORTCUT FOR</div>
+          <div class="action-wrap"><div class="action" id="q-action"></div></div>
+          <div class="cat" id="q-cat"></div>
+          <div class="pressed" id="q-pressed"></div>
+          <div class="answer hidden" id="q-answer"></div>
+          <div class="buttons" id="std-buttons">
+            <button id="btn-skip" class="cap">Skip</button>
+            <button id="btn-end" class="cap quit">RAGE QUIT <kbd>Esc</kbd></button>
+          </div>
+          <div class="peek-zone" id="peek-zone"></div>
+          <div class="badge">CHAZ-TRON 2000</div>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-box">
+            <div class="ov-deco" aria-hidden="true">
+              <svg class="wear" viewBox="0 0 700 490" preserveAspectRatio="none">
+                <!-- rust blooms creeping from the edges -->
+                <g fill="#6b3a1c" opacity=".55"><path d="M0 380 q30 -20 22 20 q40 -10 30 30 q30 10 10 60 H0Z"/><path d="M700 60 q-28 6 -20 30 q-30 4 -18 34 q-20 20 38 24Z"/><path d="M520 490 q10 -26 40 -18 q20 -22 46 -6 q18 -10 40 24Z"/><path d="M0 40 q24 4 18 26 q20 10 4 30 L0 100Z"/></g>
+                <g fill="#a0582a" opacity=".45"><circle cx="18" cy="410" r="10"/><circle cx="40" cy="440" r="6"/><circle cx="684" cy="98" r="8"/><circle cx="580" cy="478" r="7"/><circle cx="12" cy="64" r="5"/></g>
+                <!-- chipped paint showing bare grey metal -->
+                <g fill="#b9c2cd" stroke="#4a0610" stroke-width="1.2" opacity=".9"><path d="M96 22 l14 -4 l6 10 l-8 8 l-14 -2z"/><path d="M640 300 l18 -6 l4 14 l-12 6 l-12 -4z"/><path d="M300 470 l12 -8 l14 4 l-4 10 l-18 2z"/><path d="M40 210 l10 -2 l4 8 l-10 4z"/><path d="M470 30 l8 -4 l8 6 l-6 6z"/></g>
+                <!-- scratches and gouges -->
+                <g stroke="rgba(255,235,235,.45)" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M150 140 l120 -34 M160 150 l96 -26 M520 160 l90 40 M530 176 l60 26 M210 420 l140 -20 M90 300 l30 70"/></g>
+                <g stroke="rgba(0,0,0,.35)" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M600 380 q20 30 50 34 M560 60 l40 -20 M60 140 q20 -10 30 10"/></g>
+                <!-- dents (shaded bumps) -->
+                <g><ellipse cx="590" cy="250" rx="34" ry="24" fill="rgba(0,0,0,.18)"/><ellipse cx="584" cy="244" rx="26" ry="16" fill="rgba(255,255,255,.07)"/><ellipse cx="120" cy="250" rx="22" ry="30" fill="rgba(0,0,0,.15)"/><ellipse cx="116" cy="244" rx="14" ry="20" fill="rgba(255,255,255,.06)"/></g>
+                <!-- old sticker residue + faded tape marks -->
+                <rect x="250" y="440" width="70" height="22" rx="2" fill="rgba(255,250,230,.16)" transform="rotate(-5 285 451)"/>
+                <rect x="560" y="40" width="54" height="16" rx="2" fill="rgba(255,250,230,.14)" transform="rotate(8 587 48)"/>
+                <!-- grime streaks under the vents -->
+                <g fill="rgba(30,10,10,.18)"><rect x="40" y="58" width="6" height="90" rx="3"/><rect x="64" y="58" width="4" height="60" rx="2"/><rect x="640" y="58" width="5" height="110" rx="2.5"/></g>
+              </svg>
+              <span class="tape t1">NO MERCY · NO MOUSE</span>
+              <span class="tape t2">PROPERTY OF COACH CHAZ</span>
+              <svg class="ov-splat s1" viewBox="0 0 120 110"><g fill="#8e0a18"><circle cx="58" cy="44" r="24"/><circle cx="26" cy="30" r="9"/><circle cx="94" cy="24" r="8"/><circle cx="98" cy="62" r="10"/><circle cx="20" cy="66" r="7"/><circle cx="60" cy="10" r="5"/><circle cx="84" cy="88" r="4"/><path d="M50 62 v34 q0 8 5 0 v-32 M68 60 v20 q0 6 4 0 v-18" stroke="#8e0a18" stroke-width="7" stroke-linecap="round"/></g><circle cx="50" cy="36" r="6" fill="#d23a4c" opacity=".6"/></svg>
+              <svg class="ov-splat s2" viewBox="0 0 120 110"><g fill="#8e0a18"><circle cx="60" cy="50" r="18"/><circle cx="32" cy="36" r="6"/><circle cx="92" cy="40" r="7"/><circle cx="84" cy="78" r="5"/><circle cx="34" cy="76" r="4"/></g></svg>
+              <svg class="ov-hand" viewBox="0 0 80 100"><g fill="#8e0a18" opacity=".75"><path d="M22 96 Q10 70 14 52 L10 24 Q10 16 16 17 Q21 18 22 26 L24 44 L24 12 Q24 4 30 4 Q36 4 36 12 L37 42 L39 8 Q40 1 46 2 Q52 3 51 10 L50 44 L54 16 Q55 9 61 10 Q66 12 65 19 L62 52 L68 40 Q72 33 77 37 Q80 41 76 48 L64 76 Q58 94 44 98Z"/><path d="M30 98 v10 M46 98 v6" stroke="#8e0a18" stroke-width="5" stroke-linecap="round"/></g></svg>
+              <span class="caution">CAUTION · HAZED · CAUTION · HAZED · CAUTION · HAZED · CAUTION</span>
+              <svg class="hz-damage" viewBox="0 0 600 420" preserveAspectRatio="none"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M430 60 L470 110 L455 150 L510 190 L500 240 M470 110 L540 95 M455 150 L410 175 M510 190 L580 205" stroke="#2a0409" stroke-width="5"/><path d="M430 60 L470 110 L455 150 L510 190 L500 240 M470 110 L540 95 M455 150 L410 175 M510 190 L580 205" stroke="#ff9aa6" stroke-width="1.6"/><path d="M60 300 L110 330 L95 370 L150 400 M110 330 L170 315 M95 370 L40 395" stroke="#2a0409" stroke-width="5"/><path d="M60 300 L110 330 L95 370 L150 400 M110 330 L170 315 M95 370 L40 395" stroke="#ff9aa6" stroke-width="1.6"/><path d="M200 40 l120 30 M215 55 l90 24 M380 330 l130 -40 M395 345 l90 -28" stroke="rgba(255,255,255,.35)" stroke-width="2"/></g><g><ellipse cx="140" cy="120" rx="46" ry="34" fill="rgba(0,0,0,.28)"/><ellipse cx="134" cy="112" rx="40" ry="28" fill="rgba(0,0,0,.18)"/><path d="M104 104 q10 -12 22 -2 q10 -12 22 -2 q10 -12 22 -2" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/><path d="M100 140 q40 18 80 0" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/></g></svg>
+              <i class="sweat w1"></i><i class="sweat w2"></i><i class="sweat w3"></i><i class="sweat w4"></i>
+            </div>
+            <h2 id="ov-title">Ready?</h2>
+            <div id="ov-body"></div>
+            <div class="setup">
+              <label class="field layout">
+                <span class="field-lbl">LAYOUT</span>
+                <span class="pick"><select id="layout" data-pick="layout"></select></span>
+                <span class="field-hint">your keyboard</span>
+              </label>
+              <label class="field km">
+                <span class="field-lbl">KEYMAP</span>
+                <span class="pick"><select id="keymap" data-pick="keymap"></select></span>
+                <span class="field-hint">your IDE + OS</span>
+              </label>
+              <label class="field cat">
+                <span class="field-lbl">CATEGORY</span>
+                <span class="pick"><select id="cat-filter"><option value="">All shortcuts</option></select></span>
+                <span class="field-hint">which shortcuts to drill</span>
+              </label>
+            </div>
+            <button class="cap primary" id="ov-btn">Start</button>
+            <div class="note">or press <kbd>Enter</kbd></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">F-keys may need <kbd>fn</kbd> unless "Use F1, F2… as standard function keys" is on in macOS settings. Please do not actually throw your keyboard.</p>
+    </section>
+
+    <section id="view-study" class="hidden">
+
+      <div class="study-card" id="study-card">
+        <svg class="board-wear" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+          <!-- everything hugs the edges; the middle stays clean for the shortcut -->
+          <!-- chipped-off top-right corner: laminate gone, brown board showing -->
+          <path d="M800 0 H708 l14 12 l-8 10 l20 6 l-6 14 l26 4 l-6 12 l24 6 l4 26 l18 -6 V0Z" fill="#a98b62"/>
+          <path d="M708 0 l14 12 l-8 10 l20 6 l-6 14 l26 4 l-6 12 l24 6 l4 26 l18 -6" fill="none" stroke="#5a4630" stroke-width="2"/>
+          <g fill="none" stroke="#7a6247" stroke-width="1" opacity=".7"><path d="M730 4 l60 40 M752 4 l44 30 M770 4 l28 18"/></g>
+          <!-- peeling laminate, bottom-left -->
+          <path d="M0 340 q30 6 44 30 q10 22 46 50 H0Z" fill="#c9b893"/>
+          <path d="M0 340 q30 6 44 30 q10 22 46 50" fill="none" stroke="#7a6a4a" stroke-width="2"/>
+          <path d="M44 370 q20 -18 46 -10 q-16 18 -46 10z" fill="#fbfaf6" stroke="#9aa3ab" stroke-width="1.2"/>
+          <!-- hairline cracks running in from the edges -->
+          <g fill="none" stroke="rgba(90,100,115,.55)" stroke-width="1.3" stroke-linecap="round"><path d="M0 120 l30 8 l14 -6 l22 10"/><path d="M800 250 l-26 6 l-10 -8 l-20 12"/><path d="M420 420 l6 -22 l-8 -10 l4 -16"/><path d="M250 0 l-6 18 l10 10"/></g>
+          <!-- coffee ring near the right edge -->
+          <g fill="none" stroke="rgba(120,80,40,.24)"><circle cx="756" cy="150" r="30" stroke-width="5"/><circle cx="759" cy="153" r="27" stroke-width="1.4"/></g>
+          <!-- ghosted marker squeezed into the margins -->
+          <text x="560" y="404" font-family="Bangers, Impact, sans-serif" font-size="22" fill="#d7263d" opacity=".12" transform="rotate(-3 620 400)">NO MOUSE!!</text>
+          <text x="20" y="40" font-family="Bangers, Impact, sans-serif" font-size="18" fill="#12203a" opacity=".11" transform="rotate(-4 60 36)">LAPS IF YOU MISS</text>
+          <g fill="none" stroke-linecap="round" opacity=".1"><path d="M20 210 q20 -14 40 0 t40 0" stroke="#12203a" stroke-width="4"/><path d="M740 330 l14 -12 l14 12 l14 -12" stroke="#12203a" stroke-width="4"/></g>
+          <!-- edge scuffs + yellowing along the sides -->
+          <g stroke="rgba(120,130,145,.35)" stroke-width="1.2" stroke-linecap="round"><path d="M10 280 l50 -10 M6 296 l34 -6 M760 380 l34 -14 M120 412 l60 -6"/></g>
+          <rect x="0" y="0" width="800" height="420" fill="none" stroke="rgba(200,175,110,.22)" stroke-width="26"/>
+          <!-- tape residue on the top edge -->
+          <rect x="300" y="4" width="64" height="18" rx="2" fill="rgba(240,225,180,.55)" transform="rotate(-3 332 13)"/>
+        </svg>
+        <div class="study-count" id="study-count"></div>
+        <div class="board-picks">
+          <label class="board-cat"><span class="board-cat-lbl">Layout</span><span class="pick"><select data-pick="layout" aria-label="Keyboard layout"></select></span></label>
+          <label class="board-cat"><span class="board-cat-lbl">Keymap</span><span class="pick"><select data-pick="keymap" aria-label="Keymap"></select></span></label>
+          <label class="board-cat" for="study-deck"><span class="board-cat-lbl">Category</span><span class="pick"><select id="study-deck"></select></span></label>
+        </div>
+        <div class="study-cat" id="study-cat"></div>
+        <div class="ask">THE SHORTCUT FOR</div>
+        <div class="study-action" id="study-action"></div>
+        <div class="study-keys" id="study-keys"></div>
+        <div class="study-try" id="study-try"></div>
+        <div class="nailed" id="study-nailed" aria-hidden="true">
+          <svg viewBox="0 0 220 120"><path class="ring" d="M30 60 C 30 18, 190 12, 196 58 C 200 104, 40 110, 26 66 C 22 50, 50 28, 80 24" fill="none" stroke="#2c5d9e" stroke-width="6" stroke-linecap="round"/><path class="tick" d="M160 26 l14 16 l30 -38" fill="none" stroke="#2c5d9e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>NAILED IT!</span>
+        </div>
+        <div class="study-btns">
+          <button class="study-btn" id="study-prev">◀ Prev</button>
+          <button class="study-btn fav-btn" id="study-fav" title="Add to favorites" aria-label="Add to favorites">☆ Favorite</button>
+          <button class="study-btn" id="study-next">Next ▶</button>
+        </div>
+        <label class="study-toggle quiz-switch"><input type="checkbox" id="study-hide" /><span class="sw" aria-hidden="true"></span><span class="sw-lbl">Quiz me <small>hide the keys</small></span></label>
+      </div>
+
+      <div class="study-strip" id="study-strip"></div>
+      <div class="study-hint">Tip: press the shortcut to practise it · arrow keys flip cards</div>
+    </section>
+
+    <section id="view-learn" class="hidden">
+      <div class="toolbar">
+        <label class="search-wrap" for="search"><span class="search-tag">SEARCH THE PLAYBOOK</span><input type="search" id="search" placeholder="Type an action or key…" autocomplete="off" spellcheck="false" /></label>
+        <span class="sheet-picks"><span class="sheet-settings-tag" aria-hidden="true">SETTINGS</span><label class="sheet-pick"><span>Layout</span><span class="pick"><select data-pick="layout" aria-label="Keyboard layout"></select></span></label><label class="sheet-pick"><span>Keymap</span><span class="pick"><select data-pick="keymap" aria-label="Keymap"></select></span></label><label class="sheet-pick"><span>Category</span><span class="pick"><select id="sheet-cat" aria-label="Category"></select></span></label></span>
+      </div>
+      <div class="fav-tip">
+        <span class="fav-star">★</span>
+        <span>Starred shortcuts show up as a <b>★ Favorites</b> category in Practice and Play.</span>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="js/shortcuts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
