@@ -5558,3 +5558,8 @@ body.in-game #view-play .lb-list .m { display: none; }
 #view-play .lb-list li.chaz .s { color: #fff3f6; text-shadow: 0 0 2px #fff, 0 0 8px #ff2d55, 0 0 14px rgba(255, 45, 85, .8); }
 #view-play .lb-list li.chaz .m { color: #ff9ab4; font-style: italic; }
 #view-play .lb-list li.chaz { background: linear-gradient(90deg, rgba(255, 45, 85, .14), transparent); }
+/* leaderboard back at the top of the right column, level with the game box */
+#view-play > .lb { align-self: start; margin: 0; }
+@media (max-width: 780px) { #view-play > .lb { align-self: auto; margin: 22px auto 0; } }
+/* during a run the board shrinks to the top 3 so Chaz and his bubble have room below it */
+body.in-game #view-play .lb-list li:nth-child(n+4) { display: none; }

@@ -895,7 +895,7 @@
     const gapX = halfW + 18 + (lvl ? -6 : 0);
     let tx, ty;
     if (W.spot === "below") { tx = r.left + r.width * (.15 + W.hv); ty = r.bottom + halfH + 16 + Math.sin(now / 620) * 6; }
-    else { tx = W.spot === "left" ? r.left - gapX : r.right + gapX; ty = r.top + r.height * (W.spot === "right" ? Math.min(W.hv, .28) : W.hv) + Math.sin(now / 620) * 8; }   // right side: stay up top, the leaderboard sits at the bottom of that column
+    else { tx = W.spot === "left" ? r.left - gapX : r.right + gapX; ty = r.top + r.height * (W.spot === "right" ? Math.max(W.hv, .92) : W.hv) + Math.sin(now / 620) * 8; }   // right side: stay low, the leaderboard sits at the top of that column
     tx = Math.max(halfW + 6, tx);
     let k = 1 - Math.exp(-dt * 3.2);                          // soft, floaty follow
     let spin = 0;
