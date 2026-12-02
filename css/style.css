@@ -5466,3 +5466,95 @@ html body nav.views .tab.stats-btn .stats-ico svg { display: block; filter: drop
 html body nav.views .tab.stats-btn { font-family: "Permanent Marker", var(--script), cursive !important; font-style: normal !important; letter-spacing: .04em !important; }
 html body nav.views .tab.stats-btn .stats-ico svg { width: 18px; height: 18px; }
 html body nav.views .tab.stats-btn { font-family: "Caveat", var(--script), cursive !important; font-weight: 700 !important; font-size: 23px !important; letter-spacing: .03em !important; text-transform: uppercase; }
+
+/* =====================================================================
+   LEADERBOARD: a small neon scoreboard in the Play view's right column
+   (same dark board / blue tube look as the CHAZ-TRON chip). Top 5 only.
+   ===================================================================== */
+#view-play > .lb {
+  grid-column: 3; grid-row: 1; align-self: start; margin-top: 8px; min-width: 0;
+  padding: 10px 11px 11px; border: 2px solid #000; border-radius: 10px; transform: rotate(1.2deg);
+  background: radial-gradient(ellipse 85% 70% at 50% 25%, rgba(79, 184, 255, .16), transparent 70%), linear-gradient(180deg, #0f1a2a, #080e18);
+  box-shadow: inset 0 0 10px rgba(79, 184, 255, .5), 3px 4px 0 rgba(0, 0, 0, .45);
+  color: #eef8ff;
+}
+#view-play .lb-title {
+  text-align: center; font: 400 12px/1 var(--pixel); letter-spacing: .14em; padding: 2px 0 8px; margin-bottom: 6px;
+  color: #eef8ff; text-shadow: 0 0 2px #fff, 0 0 7px #4fb8ff, 0 0 14px rgba(79, 184, 255, .7);
+  border-bottom: 1px solid rgba(79, 184, 255, .4);
+}
+#view-play .lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+#view-play .lb-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: baseline; gap: 6px; padding: 2px 3px; border-radius: 4px; }
+#view-play .lb-list .r { font: 400 10px/1 var(--pixel); color: #7fa2cf; letter-spacing: .04em; }
+#view-play .lb-list li:nth-child(1) .r { color: #ffd319; text-shadow: 0 0 6px rgba(255, 211, 25, .8); }
+#view-play .lb-list li:nth-child(2) .r { color: #dfe8f7; text-shadow: 0 0 6px rgba(223, 232, 247, .7); }
+#view-play .lb-list li:nth-child(3) .r { color: #ff9a4a; text-shadow: 0 0 6px rgba(255, 154, 74, .75); }
+#view-play .lb-list .n { font: 600 11.5px/1.2 var(--mono); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-play .lb-list .s { font: 400 12px/1 var(--pixel); color: #fff3f6; text-shadow: 0 0 2px #fff, 0 0 7px #ff4f7b; }
+#view-play .lb-list li.empty { opacity: .4; }
+#view-play .lb-list li.fresh { animation: lb-fresh 1.6s ease-out; }
+@keyframes lb-fresh { 0%, 25% { background: rgba(57, 230, 120, .5); box-shadow: 0 0 12px rgba(57, 230, 120, .8); } 100% { background: transparent; box-shadow: none; } }
+/* your name */
+#view-play .lb-you { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(79, 184, 255, .3); }
+#view-play .lb-you-lbl { display: block; font: 400 9px/1 var(--pixel); letter-spacing: .14em; color: #8fb3df; margin-bottom: 5px; }
+#view-play .lb-you-row { display: flex; gap: 5px; }
+#view-play .lb-name {
+  flex: 1; min-width: 0; padding: 4px 6px; border-radius: 4px; border: 1px dashed rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .06); color: #fff; font: 600 11.5px/1.2 var(--mono); text-overflow: ellipsis;
+}
+#view-play .lb-name:hover { border-color: rgba(79, 184, 255, .8); }
+#view-play .lb-name:focus { outline: none; border: 1px solid #4fb8ff; background: rgba(79, 184, 255, .12); box-shadow: 0 0 8px rgba(79, 184, 255, .7); }
+#view-play .lb-name.lb-roll { animation: lb-roll .35s ease-out; }
+@keyframes lb-roll { 0% { background: rgba(255, 211, 25, .35); transform: translateY(-3px); } 100% { background: rgba(255, 255, 255, .06); transform: none; } }
+#view-play .lb-re {
+  width: 26px; flex: none; border-radius: 4px; border: 1px solid rgba(79, 184, 255, .7); background: rgba(79, 184, 255, .12); color: #cfe9ff;
+  font: 700 14px/1 var(--mono); cursor: pointer; padding: 0; transition: transform .12s cubic-bezier(.2, 1.6, .4, 1);
+}
+#view-play .lb-re:hover { transform: rotate(180deg) scale(1.1); background: rgba(79, 184, 255, .3); }
+/* locked during a run: no stray clicks, no typing into it */
+body.in-game #view-play .lb-name, body.in-game #view-play .lb-re { pointer-events: none; opacity: .55; }
+/* narrow screens: the grid stacks, so the board sits under the box */
+@media (max-width: 780px) { #view-play > .lb { margin: 22px auto 0; max-width: 300px; transform: none; } }
+
+/* POST SCORE: gold neon sign under TRY AGAIN, only on a run ended by 10 wrong keys */
+#ov-post { display: none; }
+#ov-post:not([hidden]) {
+  display: block; margin: 26px auto 0; padding: 9px 22px 7px; border-radius: 9px; cursor: pointer;
+  font: 400 14px/1 var(--pixel); letter-spacing: .1em; text-transform: uppercase; color: #fffbe0;
+  border: 2px solid #ffd319; background: radial-gradient(ellipse 80% 90% at 50% 50%, rgba(255, 211, 25, .2), transparent 70%), linear-gradient(180deg, #24201a, #14100a);
+  text-shadow: 0 0 2px #fff, 0 0 7px #ffd319, 0 0 14px rgba(255, 211, 25, .7);
+  box-shadow: 0 0 0 2px #0e0a05, 0 0 8px rgba(255, 211, 25, .7), 0 0 18px 2px rgba(255, 211, 25, .35), inset 0 0 8px rgba(255, 211, 25, .45), 0 5px 0 2px #0b0804;
+  transform: rotate(-1.5deg); transition: transform .1s cubic-bezier(.2, 1.6, .4, 1), box-shadow .12s, filter .12s;
+}
+#ov-post:not([hidden]):hover:not(:disabled) { transform: rotate(-1.5deg) scale(1.07); filter: brightness(1.15); }
+#ov-post:not([hidden]):active:not(:disabled) { transform: rotate(-1.5deg) translateY(4px); }
+#ov-post.post-in { animation: post-in .4s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes post-in { 0% { scale: .3; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+/* posted: green, locked */
+#ov-post.done {
+  cursor: default; color: #effff4; border-color: #39ff88; text-shadow: 0 0 2px #fff, 0 0 7px #5bff9e, 0 0 14px rgba(25, 214, 106, .7);
+  background: radial-gradient(ellipse 80% 90% at 50% 50%, rgba(25, 214, 106, .2), transparent 70%), linear-gradient(180deg, #0f1f17, #07110b);
+  box-shadow: 0 0 0 2px #050c08, 0 0 8px rgba(57, 255, 136, .7), inset 0 0 8px rgba(57, 255, 136, .45), 0 5px 0 2px #040806;
+}
+/* leaderboard hugs the bottom of the right column (Chaz hovers in the top half on that side) */
+#view-play > .lb { align-self: end; margin: 0 0 6px; }
+@media (max-width: 780px) { #view-play > .lb { align-self: auto; margin: 22px auto 0; } }
+/* during a run the name box is locked anyway: hide it so the board is short and Chaz has room above it */
+body.in-game #view-play .lb-you { display: none; }
+
+/* each entry: name + score on top, a small unlabeled line below (keymap · layout · category) */
+#view-play .lb-list { gap: 4px; }
+#view-play .lb-list li { grid-template-rows: auto auto; row-gap: 1px; }
+#view-play .lb-list .m {
+  grid-column: 2 / -1; font: 500 9px/1.2 var(--mono); color: #8fb3df; letter-spacing: .01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* during a run only the one-line version, so the board stays short */
+body.in-game #view-play .lb-list .m { display: none; }
+
+/* Coach Chaz's entry: hot-pink neon, permanently at the top */
+#view-play .lb-list li.chaz .r { color: #ffd319; }
+#view-play .lb-list li.chaz .n { color: #ff8fb0; text-shadow: 0 0 6px rgba(255, 79, 123, .8); letter-spacing: .04em; }
+#view-play .lb-list li.chaz .s { color: #fff3f6; text-shadow: 0 0 2px #fff, 0 0 8px #ff2d55, 0 0 14px rgba(255, 45, 85, .8); }
+#view-play .lb-list li.chaz .m { color: #ff9ab4; font-style: italic; }
+#view-play .lb-list li.chaz { background: linear-gradient(90deg, rgba(255, 45, 85, .14), transparent); }

@@ -184,10 +184,23 @@
               </label>
             </div>
             <button class="cap primary" id="ov-btn">Start</button>
+            <button class="post-score" id="ov-post" type="button" hidden>POST SCORE</button>
             <div class="note">or press <kbd>Enter</kbd></div>
           </div>
         </div>
       </div>
+
+      <aside class="lb" id="lb" aria-label="High scores">
+        <div class="lb-title">HIGH SCORES</div>
+        <ol class="lb-list" id="lb-list"></ol>
+        <label class="lb-you" for="lb-name">
+          <span class="lb-you-lbl">PLAYING AS</span>
+          <span class="lb-you-row">
+            <input id="lb-name" class="lb-name" type="text" maxlength="16" spellcheck="false" autocomplete="off" aria-label="Your leaderboard name" />
+            <button type="button" class="lb-re" id="lb-reroll" title="Roll a new name" aria-label="Roll a new name">⟳</button>
+          </span>
+        </label>
+      </aside>
 
       <p class="hint">F-keys may need <kbd>fn</kbd> unless "Use F1, F2… as standard function keys" is on in macOS settings. Please do not actually throw your keyboard.</p>
     </section>

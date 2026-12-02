@@ -60,6 +60,63 @@
     try { if (v === undefined) return localStorage.getItem("dojo-" + k); localStorage.setItem("dojo-" + k, v); } catch {}
   };
 
+  // ---------- leaderboard: top scores in this browser, behind one small interface ----------
+  // (Board.list / Board.submit are the only things that touch storage: swap them for a server later.)
+  const NAMES = ["Sweaty Intern", "Mouse Abuser", "Ctrl-Z Addict", "Tab Hoarder", "Skill Issue Steve", "Copy-Paste Carl", "Clippy's Cousin",
+    "Alt-F4 Alan", "Dave from Accounting", "Keyboard Cowboy", "Rookie Mistake", "Googling Gary", "Menu Diver", "Tutorial Skipper",
+    "Bench Warmer", "Towel Boy", "Water Boy Willie", "Fumbling Fred", "Hunt-and-Peck Pete", "Sticky Fingers", "Total Noob", "Mr. Mouse Click",
+    "Slowpoke Sam", "Panic Pressing Pam", "Backspace Barry", "Crying in IDE", "Lost Larry", "Dropped Frame Dan", "Lil' Typo", "Captain Oops"];
+  const genName = () => NAMES[Math.floor(Math.random() * NAMES.length)];
+  const cleanName = v => (v || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 16);
+  let playerName = cleanName(pref("name")) || genName();
+  pref("name", playerName);
+  const BOARD_SIZE = 10, BOARD_SHOWN = 5;
+  // Coach Chaz is always 1ST. Nobody gets near that score.
+  const CHAZ_ENTRY = { n: "COACH CHAZ", s: 999999, m: "Every keymap · Zero strikes · Zero mercy", chaz: true };
+  const Board = {
+    list() { try { return (JSON.parse(pref("board")) || []).filter(e => e && typeof e.s === "number").sort((a, b) => b.s - a.s || a.t - b.t); } catch { return []; } },
+    // returns the 1-based rank the score landed at, or 0 if it didn't make the board
+    submit(name, score, meta = {}) {
+      const entry = { n: cleanName(name) || genName(), s: score, t: Date.now(), k: meta.k, l: meta.l, c: meta.c };
+      const all = [...this.list(), entry].sort((a, b) => b.s - a.s || a.t - b.t).slice(0, BOARD_SIZE);
+      pref("board", JSON.stringify(all));
+      return all.indexOf(entry) + 1;
+    },
+  };
+  // "VS Code Mac · US · Navigation": the settings a score was played with (no labels)
+  function boardMeta(e) {
+    if (e.m) return e.m;
+    const km = (window.KEYMAPS || []).find(x => x.id === e.k), ly = (window.LAYOUTS || []).find(x => x.id === e.l);
+    const parts = [
+      e.k && (km ? shortKm(km).replace(" · ", " ").replace("Sublime Text", "Sublime").replace("Visual Studio", "VS") : e.k),
+      e.l && (ly ? (SHORT[ly.id] || ly.name).split(" · ")[0] : e.l),
+      e.c !== undefined && (e.c === "" ? "All" : e.c === "fav" ? "Favs" : e.c),
+    ].filter(Boolean);
+    return parts.join(" · ");
+  }
+  function renderBoard(flashRank = 0) {
+    const ol = document.getElementById("lb-list"); if (!ol) return;
+    const rows = [CHAZ_ENTRY, ...Board.list()].slice(0, BOARD_SHOWN), ORD = ["1ST", "2ND", "3RD", "4TH", "5TH"];
+    ol.innerHTML = Array.from({ length: BOARD_SHOWN }, (_, i) => {
+      const e = rows[i];
+      return `<li class="${e ? (e.chaz ? "chaz" : "") : "empty"}${flashRank === i + 1 ? " fresh" : ""}"><b class="r">${ORD[i]}</b>` +
+        `<span class="n">${e ? "" : "- - -"}</span><span class="s">${e ? e.s : ""}</span>${e ? '<small class="m"></small>' : ""}</li>`;
+    }).join("");
+    ol.querySelectorAll("li").forEach((li, i) => {      // names / settings via textContent, never as HTML
+      const e = rows[i]; if (!e) return;
+      li.querySelector(".n").textContent = e.n;
+      const m = li.querySelector(".m"), txt = boardMeta(e);
+      m.textContent = txt; m.title = txt;
+      if (!txt) m.remove();
+    });
+  }
+  function setPlayerName(v, rolled = false) {
+    playerName = cleanName(v) || genName();
+    pref("name", playerName);
+    const inp = document.getElementById("lb-name"); if (inp) inp.value = playerName;
+    if (rolled && inp) restartAnim(inp, "lb-roll");
+  }
+
   // One category choice shared by Play, Learn and the cheat sheet: "" = all, "fav" = ★, else a category name
   let catPick = pref("cat") || "";
 
@@ -838,7 +895,7 @@
     const gapX = halfW + 18 + (lvl ? -6 : 0);
     let tx, ty;
     if (W.spot === "below") { tx = r.left + r.width * (.15 + W.hv); ty = r.bottom + halfH + 16 + Math.sin(now / 620) * 6; }
-    else { tx = W.spot === "left" ? r.left - gapX : r.right + gapX; ty = r.top + r.height * W.hv + Math.sin(now / 620) * 8; }
+    else { tx = W.spot === "left" ? r.left - gapX : r.right + gapX; ty = r.top + r.height * (W.spot === "right" ? Math.min(W.hv, .28) : W.hv) + Math.sin(now / 620) * 8; }   // right side: stay up top, the leaderboard sits at the bottom of that column
     tx = Math.max(halfW + 6, tx);
     let k = 1 - Math.exp(-dt * 3.2);                          // soft, floaty follow
     let spin = 0;
@@ -1530,6 +1587,7 @@
   }
 
   function onKey(e) {
+    if (e.target && e.target.matches && e.target.matches("input, textarea")) return;   // typing a name isn't a shortcut
     if (!$("view-study").classList.contains("hidden")) return studyKey(e);
     if ($("view-play").classList.contains("hidden")) return;
     if (["Meta", "Control", "Alt", "Shift", "CapsLock", "Fn"].includes(e.key)) return;
@@ -1580,6 +1638,7 @@
     S.running = true;
     ST.sessions++; saveStats();
     document.body.classList.add("in-game");                    // score panels power on into arcade mode
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     renderSkip();
     $("pop").textContent = ""; $("pop").className = "pop";   // no leftover pop-up from the last game
     const startEl = document.querySelector("#overlay .overlay-box"), startBox = startEl.getBoundingClientRect();
@@ -1663,6 +1722,15 @@
       : Array.isArray(verdict[0]) ? verdict[0][heat()] : verdict[0];
     showOverlay(title, why + chadSays(verdictText, verdict[1]) + summary + recLine, S.selfDestructed ? "TRY AGAIN" : "INSERT COIN", true);
     if (S.selfDestructed) { $("overlay").classList.add("is-hazed"); thump(.15); thump(.3); }
+    // 10 wrong keys (not punching Chaz, not rage quit) with something on the board to show for it: offer to post the score
+    const post = $("ov-post");
+    if (S.selfDestructed && !S.punchedOut && S.score > 0) {
+      pendingScore = S.score;
+      pendingMeta = { k: keymap.id, l: layout.id, c: catPick };
+      post.hidden = false; post.disabled = false; post.classList.remove("done");
+      post.textContent = "POST SCORE";
+      restartAnim(post, "post-in");
+    }
     newSession();
   }
 
@@ -1678,6 +1746,7 @@
   function showOverlay(title, body, btn, isEnd = false) {
     $("overlay").classList.toggle("is-end", isEnd);   // end screen gets a compact layout
     $("overlay").classList.remove("is-hazed");
+    $("ov-post").hidden = true;       // only the "hazed by wrong keys" screen offers POST SCORE
     $("ov-title").innerHTML = title;   // titles are our own fixed strings
     $("ov-body").innerHTML = body;
     // neon sign lettering: one letter's tube is half dead and stutters
@@ -1775,6 +1844,18 @@
   // ---------- buttons ----------
   const btn = (id, fn) => $(id).addEventListener("click", e => { e.currentTarget.blur(); fn(); });
   // on the hazed wreck, "Try again" goes back to the start screen; everywhere else it starts a game
+  let pendingScore = 0, pendingMeta = {};
+  $("ov-post").addEventListener("click", e => {
+    const b = e.currentTarget; b.blur();
+    if (b.disabled || !pendingScore) return;
+    const rank = Board.submit(playerName, pendingScore, pendingMeta);
+    b.disabled = true; b.classList.add("done");
+    // on the board Chaz holds 1ST, so the player's rank is one lower than their position in their own list
+    const shown = rank ? rank + 1 : 0;
+    b.textContent = shown && shown <= BOARD_SHOWN ? `POSTED · #${shown}` : rank ? "POSTED" : "NOT GOOD ENOUGH";
+    renderBoard(shown);
+    pendingScore = 0;
+  });
   const overlayGo = () => $("overlay").classList.contains("is-hazed") ? readyScreen() : startSession();
   btn("ov-btn", overlayGo);
   btn("btn-end", tapOut);
@@ -2047,6 +2128,14 @@
   }
   renderNudges(true);
   setInterval(() => { if (!document.hidden && !quitting && !melting) renderNudges(); }, 7000);
+
+  const nameBox = $("lb-name");
+  nameBox.value = playerName;
+  nameBox.addEventListener("change", () => setPlayerName(nameBox.value));
+  nameBox.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") nameBox.blur(); });
+  nameBox.addEventListener("focus", () => nameBox.select());
+  $("lb-reroll").addEventListener("click", e => { e.currentTarget.blur(); setPlayerName(genName(), true); });
+  renderBoard();
 
   Object.values(FACES).forEach(f => { new Image().src = f; });
   readyScreen();
