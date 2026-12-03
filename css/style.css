@@ -2646,38 +2646,20 @@ body.hz-rage .hz-chaz { width: clamp(220px, 36vw, 380px) !important; filter: dro
 }
 @keyframes pour { to { height: 120%; } }
 @keyframes wobble-stream { from { translate: -2px 0; } to { translate: 2px 0; } }
-/* splats hitting the glass */
-.piss .psplat {
-  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: 0; transform: translate(-50%, -50%) scale(.2);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 221, 51, .82) 0 34%, transparent 35%),
-    radial-gradient(circle at 20% 28%, rgba(255, 221, 51, .8) 0 11%, transparent 12%),
-    radial-gradient(circle at 82% 24%, rgba(255, 221, 51, .8) 0 9%, transparent 10%),
-    radial-gradient(circle at 78% 80%, rgba(255, 221, 51, .8) 0 12%, transparent 13%),
-    radial-gradient(circle at 18% 78%, rgba(255, 221, 51, .8) 0 8%, transparent 9%),
-    radial-gradient(circle at 40% 38%, rgba(255, 255, 230, .9) 0 7%, transparent 8%);
-  animation: psplat .2s cubic-bezier(.2, 1.6, .4, 1) var(--d) forwards;
-}
+/* splats, drips and the puddle: same inked flat yellow as the stream */
+.piss .psplat { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: 0; transform: translate(-50%, -50%) scale(.2);
+  animation: psplat .2s cubic-bezier(.2, 1.6, .4, 1) var(--d) forwards; }
+.piss .psplat.hit { position: fixed; }
+.psplat svg { display: block; width: 100%; height: 100%; overflow: visible; }
 @keyframes psplat { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-/* drips running down */
-.piss .pdrip {
-  position: absolute; left: var(--x); top: var(--y); width: 7px; height: 0; border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, rgba(255, 221, 51, .2), rgba(255, 214, 40, .9));
-  animation: pdrip 1.8s ease-in var(--d) forwards;
-}
-@keyframes pdrip { to { height: 55vh; } }
-/* puddle rising from the bottom */
-.piss .puddle {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 0;
-  background:
-    radial-gradient(ellipse 60px 10px at 20% 8px, rgba(255, 255, 220, .6), transparent 70%),
-    radial-gradient(ellipse 80px 12px at 70% 10px, rgba(255, 255, 220, .5), transparent 70%),
-    linear-gradient(180deg, rgba(255, 224, 60, .85), rgba(214, 160, 0, .92));
-  border-top: 3px solid rgba(255, 246, 170, .9);
-  animation: puddle 3.4s ease-out .6s forwards, slosh .5s ease-in-out .6s infinite alternate;
-}
-@keyframes puddle { to { height: 16vh; } }
-@keyframes slosh { from { border-top-left-radius: 40% 14px; border-top-right-radius: 60% 6px; } to { border-top-left-radius: 60% 6px; border-top-right-radius: 40% 14px; } }
+.piss .pdrip { position: absolute; left: var(--x); top: var(--y); width: 12px; height: 0; border: 3px solid #0b1424; border-top: 0; border-radius: 0 0 12px 12px; background: #ffd93b; opacity: 0;
+  animation: pdrip 1.8s ease-in var(--d) forwards; }
+@keyframes pdrip { 1% { opacity: 1; } to { opacity: 1; height: 13vh; } }
+.piss .pdrip::after { content: ""; position: absolute; left: 50%; bottom: -9px; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #0b1424; background: #ffd93b; }
+.piss .puddle { position: absolute; left: -8px; right: -8px; bottom: 0; height: 16vh; transform: translateY(101%); background: #ffd93b; border-top: 5px solid #0b1424; border-radius: 45% 55% 0 0 / 14px 8px 0 0; box-shadow: inset 0 7px 0 #fffbd0;
+  animation: puddle 3.4s ease-out .6s forwards, slosh .5s ease-in-out .6s infinite alternate; }
+@keyframes puddle { to { transform: translateY(0); } }
+@keyframes slosh { from { translate: -5px 0; } to { translate: 5px 3px; } }
 .piss .piss-tag {
   position: absolute; right: 4%; bottom: 3vh; z-index: 2; font: 22px/1 var(--pixel); letter-spacing: .1em; color: #3a2a00;
   background: #ffe35c; border: 3px solid #000; padding: 6px 12px 4px; transform: rotate(-6deg) scale(0);
@@ -2686,7 +2668,7 @@ body.hz-rage .hz-chaz { width: clamp(220px, 36vw, 380px) !important; filter: dro
 @keyframes tag-pop { to { transform: rotate(-6deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
   body.hz-rage header, body.hz-rage main, body.hz-rage #hazed { animation: none !important; }
-  .piss .stream, .piss .pdrip, .piss .puddle, .piss .psplat, .piss .piss-tag { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .piss .pdrip, .piss .puddle, .piss .psplat, .piss .piss-tag { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
 
 /* meltdown: once he's done batting he drops the bat and does his prank; the piss sits under the white flash */
@@ -2696,32 +2678,6 @@ body.hz-rage .hz-chaz { width: clamp(220px, 36vw, 380px) !important; filter: dro
 #meltdown .piss .puddle { animation-duration: 1.7s, .5s; animation-delay: .3s, .3s; }
 #meltdown .piss .piss-tag { animation-delay: 1.1s; }
 
-/* Chaz's arc (starts under his shirt hem, no anatomy shown) */
-.pee-arc { position: absolute; left: 0; top: 0; width: 340px; height: 300px; z-index: 5; pointer-events: none;
-  transform: translate(0, -140px) scaleX(var(--dir, 1)); transform-origin: 0 140px; }
-.pee-arc svg { width: 100%; height: 100%; overflow: visible; display: block; animation: pee-wobble .22s ease-in-out infinite alternate; transform-origin: 0 140px; }
-.pee-arc path { fill: none; stroke-linecap: round; }
-.pee-arc .pee-core { stroke: #f2c200; stroke-width: 11; stroke-dasharray: 520; stroke-dashoffset: 520; animation: pee-draw .3s ease-out forwards; filter: drop-shadow(0 0 4px rgba(255, 214, 40, .6)); }
-.pee-arc .pee-hi { stroke: #fff7b0; stroke-width: 3.5; stroke-dasharray: 16 14; animation: pee-flow .25s linear infinite; opacity: .9; }
-@keyframes pee-draw { to { stroke-dashoffset: 0; } }
-@keyframes pee-flow { to { stroke-dashoffset: -30; } }
-@keyframes pee-wobble { from { transform: rotate(-3deg); } to { transform: rotate(3deg) scaleY(1.04); } }
-.pee-arc .pee-splash {
-  position: absolute; left: 320px; top: 200px; width: 70px; height: 40px; transform: translate(-50%, -50%);
-  background:
-    radial-gradient(circle at 20% 70%, #ffe35c 0 14%, transparent 15%),
-    radial-gradient(circle at 50% 30%, #ffe35c 0 12%, transparent 13%),
-    radial-gradient(circle at 80% 60%, #ffe35c 0 13%, transparent 14%),
-    radial-gradient(ellipse at 50% 80%, rgba(255, 221, 51, .9) 0 35%, transparent 36%);
-  animation: splash-pulse .16s steps(2) infinite;
-}
-@keyframes splash-pulse { 0% { transform: translate(-50%, -50%) scale(.85); } 100% { transform: translate(-50%, -50%) scale(1.15) rotate(8deg); } }
-.pee-arc.stop svg .pee-core { stroke-dasharray: 520; animation: pee-stop .3s ease-in forwards; }
-.pee-arc.stop .pee-splash { opacity: 0; transition: opacity .2s; }
-@keyframes pee-stop { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -520; } }
-/* splats added from JS around the impact point use viewport px */
-.piss .psplat[style*="left:var"] { position: fixed; }
-@media (prefers-reduced-motion: reduce) { .pee-arc svg, .pee-arc .pee-hi, .pee-arc .pee-splash { animation: none !important; } }
 
 /* the ripped-off door is a copy of the start screen's locker */
 .locker-door.has-copy { background: none; border: 0; box-shadow: none; inset: 0; border-radius: 14px; }
@@ -3614,19 +3570,10 @@ body.in-game[data-danger="3"] .edge-pulse { animation-duration: .7s, .45s !impor
 }
 
 /* Chaz's casual prank while roaming: a small arc + a puddle on the floor */
-.pee-arc.small { transform: translate(0, -140px) scaleX(var(--dir, 1)) scale(.32); transform-origin: 0 140px; }
-.pee-arc.small .pee-splash { display: none; }
 #roam .floor-puddle {
   position: fixed; width: 0; height: 0; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;
-  border-radius: 50%; border: 1.5px solid rgba(214, 160, 0, .6);
-  background: radial-gradient(ellipse at 40% 35%, rgba(255, 250, 200, .8), rgba(255, 221, 51, .8) 40%, rgba(214, 160, 0, .8));
+  border-radius: 50%; border: 3px solid #0b1424; background: radial-gradient(ellipse 34% 26% at 36% 32%, #fffbd0 0 96%, transparent 100%) #ffd93b;
   animation: floor-puddle 6s ease-out forwards;
-}
-@keyframes floor-puddle {
-  0% { width: 0; height: 0; opacity: 1; }
-  35% { width: 70px; height: 16px; opacity: 1; }
-  75% { width: 80px; height: 18px; opacity: .9; }
-  100% { width: 84px; height: 18px; opacity: 0; }
 }
 #roam .chad.stunt-pee .chad-face { animation: pee-relief .6s ease-in-out 4 !important; transform-origin: 50% 90%; }
 @keyframes pee-relief { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg) translateY(-2px); } }
@@ -3732,30 +3679,18 @@ body.in-game .hud .stat .lbl { text-shadow: 2px 2px 0 var(--edge), 0 0 8px rgba(
 #roam .chad.stunt-pound::after { content: "SMASH!"; color: #fff; text-shadow: 2px 2px 0 var(--varsity); }
 
 /* =====================================================================
-   Splashier, cruder pee: thicker wobbling stream, spray droplets at the
-   impact point, a bigger splash, and an "AHHH YEAHHH" caption.
+   Cruder roaming prank: a bigger puddle and an "AHHH YEAHHH" caption.
    ===================================================================== */
-.pee-arc .pee-core { stroke-width: 17; stroke: #f0bf00; }
-.pee-arc .pee-hi { stroke-width: 5; }
-.pee-arc svg { animation-duration: .14s; }
-.pee-arc .pee-splash { width: 110px; height: 60px; }
-.pee-arc.small { transform: translate(0, -140px) scaleX(var(--dir, 1)) scale(.45); }
-.pee-arc.small .pee-splash { display: block; }
-.pee-drop {
-  position: absolute; width: var(--sz, 6px); height: var(--sz, 6px); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none; z-index: 6;
-  background: radial-gradient(circle at 35% 30%, #fff8c8 0 25%, #ffd51e 55%, #d9a400); transform: translate(-50%, -50%);
-  animation: pee-drop .55s cubic-bezier(.2, .6, .5, 1) forwards;
-}
-@keyframes pee-drop { 0% { translate: 0 0; opacity: 1; } 55% { translate: var(--dx) var(--dy); } 100% { translate: calc(var(--dx) * 1.3) calc(var(--dy) * -.2 + 30px); opacity: 0; } }
 #roam .chad.stunt-pee::after { content: "*UNZIP*  AHHH YEAHHH…"; font-size: 16px; }
 #roam .floor-puddle { animation-name: floor-puddle-big; }
+#roam .floor-puddle { width: 130px; height: 26px; }
 @keyframes floor-puddle-big {
-  0% { width: 0; height: 0; opacity: 1; }
-  40% { width: 110px; height: 22px; opacity: 1; }
-  75% { width: 126px; height: 25px; opacity: .9; }
-  100% { width: 130px; height: 26px; opacity: 0; }
+  0% { scale: 0; opacity: 1; }
+  40% { scale: .85; opacity: 1; }
+  75% { scale: .97; opacity: .9; }
+  100% { scale: 1; opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .pee-drop { display: none; } #roam .chad.stunt-knuckles .chad-face, #roam .chad.stunt-haymaker .chad-face, #roam .chad.stunt-pound .chad-face { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #roam .chad.stunt-knuckles .chad-face, #roam .chad.stunt-haymaker .chad-face, #roam .chad.stunt-pound .chad-face { animation: none !important; } }
 
 /* =====================================================================
    VIEW TABS: three distinct, on-theme objects
@@ -5694,3 +5629,85 @@ body.in-game header .brand, body.in-game #view-play .hud, body.in-game #view-pla
 #dd.paper .dd-opt.sel { color: var(--m); font-weight: 800; }
 #dd.paper .dd-opt.cur { background: var(--m); color: #fff; }
 #dd.paper .dd-opt.cur::before { color: #fff; }
+
+/* =====================================================================
+   10/10 STRIKES: 1.5s in a wrecked, bloody shower. GAME OVER is sprayed
+   on the tiles (same wall as the start screen) and Chaz hoses down the screen.
+   ===================================================================== */
+#gameover { position: fixed; inset: 0; z-index: 95; overflow: hidden; background: #eef1f4; animation: go-fade .1s ease-out; }
+#gameover.out { animation: go-out .14s ease-in forwards; }
+@keyframes go-fade { from { opacity: 0; } }
+@keyframes go-out { to { opacity: 0; } }
+#gameover .go-wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }   /* still wall and moving bits are separate layers */
+body.covered > :not(#gameover) { visibility: hidden !important; }
+body.covered > :not(#gameover) * { visibility: hidden !important; animation-play-state: paused !important; }
+#gameover .go-water { stroke-dasharray: 10 8; animation: go-water .2s linear infinite; }
+@keyframes go-water { to { stroke-dashoffset: 36; } }
+#gameover::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(ellipse at 50% 38%, transparent 52%, rgba(11, 20, 36, .34)); }
+.go-spray {
+  position: absolute; left: 50%; top: 9vh; translate: -50% 0; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; width: 96vw; rotate: -4deg;
+  font: 400 clamp(74px, 15vw, 210px)/.95 'Rubik Spray Paint', var(--comic); color: #b20d18; text-align: center;
+  text-shadow: 0 0 7px rgba(178, 13, 24, .7), 4px 5px 0 rgba(11, 20, 36, .85);
+}
+.go-spray span { position: relative; clip-path: inset(-20% 100% -40% -10%); animation: go-sprayed .22s linear .08s forwards; }
+.go-spray span + span { animation-delay: .27s; }
+@keyframes go-sprayed { to { clip-path: inset(-20% -10% -40% -10%); } }
+/* fresh paint runs */
+.go-spray span::before, .go-spray span::after { content: ""; position: absolute; top: 76%; left: 21%; width: .045em; height: 0; border-radius: 0 0 .05em .05em; background: #b20d18; animation: go-run-paint .9s cubic-bezier(.3, .6, .5, 1) .38s forwards; }
+.go-spray span::after { left: 73%; width: .03em; animation-delay: .5s; }
+@keyframes go-run-paint { to { height: .52em; } }
+#gameover .go-chaz { position: absolute; z-index: 4; left: max(-1vw, calc(50% - 520px)); bottom: 3vh; height: min(50vh, 440px, 66vw); width: auto; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .55)); will-change: transform; animation: go-pop .22s cubic-bezier(.2, 1.6, .4, 1) .04s both, go-giggle .2s steps(2) .3s infinite; }
+@keyframes go-pop { from { translate: 0 60%; opacity: 0; } }
+@keyframes go-giggle { 50% { rotate: -2.5deg; } }
+/* the stream: fat ink outline, flat yellow, two poses flipping like a hand-drawn cartoon */
+.go-pee { position: absolute; width: 1px; height: 1px; z-index: 5; overflow: visible; pointer-events: none; }
+.go-pee path, .go-pee polygon { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.go-pee .ink, .go-pee .juice { stroke-dasharray: 100 100; stroke-dashoffset: 100; animation: go-squirt .18s ease-out forwards; }
+.go-pee .ink { stroke: #0b1424; }
+.go-pee .juice { stroke: #ffd93b; }
+.go-pee .shine { stroke: #fffbd0; stroke-dasharray: 22 26; opacity: 0; animation: go-flow .22s linear .16s infinite; }
+@keyframes go-squirt { to { stroke-dashoffset: 0; } }
+@keyframes go-flow { from { stroke-dashoffset: 48; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+.go-pee .pose { animation: go-boil .2s steps(1) infinite; }
+.go-pee .pose.b { animation-delay: -.1s; }
+@keyframes go-boil { 0% { opacity: 1; } 50% { opacity: 0; } }
+.go-pee .burst { transform-box: fill-box; transform-origin: 50% 75%; scale: 0; animation: go-burst .17s steps(2) .16s infinite alternate; }
+@keyframes go-burst { from { scale: .86 1.16; rotate: -3deg; } to { scale: 1.16 .88; rotate: 3deg; } }
+.go-pee .burst path, .go-pee .burst circle { fill: #ffd93b; stroke: #0b1424; stroke-width: var(--o); }
+.go-pee .burst .core { fill: #fffbd0; stroke: none; }
+.go-pee .fly { opacity: 0; animation: go-fly .46s ease-out infinite; }
+.go-pee .fly path { fill: #ffd93b; stroke: #0b1424; stroke-width: var(--o); vector-effect: non-scaling-stroke; }
+@keyframes go-fly { 0% { translate: 0 0; opacity: 1; } 55% { translate: var(--dx) var(--dy); } 85% { opacity: 1; } 100% { translate: var(--ex) var(--ey); opacity: 0; } }
+.go-pee text { fill: #ffd93b; stroke: #0b1424; stroke-width: 8; stroke-linejoin: round; paint-order: stroke; font-family: var(--comic); letter-spacing: .04em; text-anchor: middle;
+  transform-box: fill-box; transform-origin: center; scale: 0; animation: go-word .22s cubic-bezier(.2, 1.8, .4, 1) .12s forwards, go-shake .12s steps(2) .34s infinite; }
+@keyframes go-word { to { scale: 1; } }
+@keyframes go-shake { 50% { rotate: -5deg; translate: 2px -2px; } }
+/* stream running out: it drains off the end */
+.go-pee.stop .ink, .go-pee.stop .juice { animation: go-drain .3s ease-in forwards; }
+@keyframes go-drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+.go-pee.stop .shine, .go-pee.stop .burst, .go-pee.stop .fly, .go-pee.stop text { display: none; }
+@media (prefers-reduced-motion: reduce) { .go-pee * { animation: none !important; } .go-pee .ink, .go-pee .juice { stroke-dashoffset: 0; } .go-pee .pose.b, .go-pee .fly, .go-pee .burst, .go-pee text { display: none; } }
+/* the rookie flinches and gets soaked the moment the stream lands */
+.go-victim { transform-box: fill-box; transform-origin: 50% 80%; animation: go-flinch .14s steps(2) .48s infinite; }
+@keyframes go-flinch { 50% { translate: 0 4px; rotate: 2.5deg; } }
+.go-soak { opacity: 0; animation: go-soak .25s ease-out .48s forwards; }
+@keyframes go-soak { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
+/* what lands on the glass: your side of the screen */
+.go-wet { position: absolute; z-index: 6; width: var(--s); height: var(--s); translate: -50% -50%; animation: go-wet .22s cubic-bezier(.2, 2, .4, 1) both; }
+.go-wet svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes go-wet { from { scale: .1; opacity: 0; } }
+/* trash talk, a fart and the rookie's own little cloud of misery */
+.go-say { position: absolute; z-index: 7; font: 400 clamp(17px, 2.6vw, 32px)/1.05 var(--comic); letter-spacing: .04em; color: #0b1424; background: #fff; border: 4px solid #0b1424; border-radius: 45% 55% 48% 52% / 55% 50% 50% 45%; padding: .45em .8em .35em; max-width: 11em; text-align: center; box-shadow: 4px 5px 0 rgba(11, 20, 36, .35);
+  scale: 0; animation: go-word .2s cubic-bezier(.2, 1.8, .4, 1) .36s forwards, go-shake .14s steps(2) .58s infinite; }
+.go-say.rookie { color: #d7263d; animation-delay: .52s, .74s; }
+.go-say.fart { color: #e9ffb8; background: radial-gradient(circle at 30% 40%, #8fc23f, #5f9e2f); border-radius: 50%; padding: .8em .7em .7em; animation-delay: .62s, .84s; }
+.go-say.fart::before, .go-say.fart::after { content: ""; position: absolute; border-radius: 50%; background: #7cb336; border: 4px solid #0b1424; }
+.go-say.fart::before { width: 34px; height: 30px; left: -14px; top: -20px; }
+.go-say.fart::after { width: 24px; height: 22px; right: -12px; bottom: -14px; }
+.go-stink { stroke-dasharray: 14 9; animation: go-water .3s linear infinite reverse; }
+.go-flies > g { animation: go-buzz .16s steps(2) infinite alternate; }
+.go-flies > g + g { animation-delay: -.08s; }
+@keyframes go-buzz { to { translate: 8px -7px; } }
+.go-puddle { transform-box: fill-box; transform-origin: center; scale: 0; animation: go-spread .8s ease-out .5s forwards; }
+@keyframes go-spread { to { scale: 1.15; } }
+@media (prefers-reduced-motion: reduce) { #gameover, #gameover * , .go-spray span::before, .go-spray span::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }

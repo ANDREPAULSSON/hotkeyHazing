@@ -561,8 +561,6 @@
   };
   const DANGER_BANNER = { 1: "STRIKE 7/10 · 3 LEFT", 2: "STRIKE 8/10 · 2 LEFT", 3: "STRIKE 9/10 · LAST ONE" };
   // Filler insults for the 10/10 barrage if Chaz didn't say enough during the session
-  const BARRAGE_FILL = ["SUCK IT, NERD.", "SKILL ISSUE.", "UNINSTALL YOUR IDE.", "MOUSE USER.", "DUMBASS.",
-    "HAHAHAHA.", "WALKING RIGHT-CLICK MENU.", "TRY CRAYONS.", "PATHETIC.", "LOSER.", "GO HOME."];
   const DESTRUCT_LINE = "HAHAHA. Suck it, nerd. GAME. OVER.";
 
   // End-screen verdicts, each with its face. "bad" escalates with heat too.
@@ -1054,11 +1052,12 @@
 
   // the roaming pee only happens where the stream won't land on the UI: try the way he faces, then the
   // other way; if both would hit something, he just whistles instead
+  const PEE_FX = .54, PEE_FY = .675;                        // source in Chaz's art: under the shirt hem, between the legs (not the whistle)
   const PEE_REACH = 144, PEE_RISE = 60, PEE_DROP = 34;          // small arc: ~0.45 of the 320×(-130..60) path
   function peeAim() {
     const face = $("chad-face"), r = face.getBoundingClientRect();
     if (!r.width) return 0;
-    const x = r.left + r.width * .5, y = r.top + r.height * .64;
+    const x = r.left + r.width * .5, y = r.top + r.height * PEE_FY;
     const solid = [...document.querySelectorAll("header, .card, .overlay:not(.hidden) .overlay-box, .hud .stat, p.hint, .study-card, .board-picks, #study-strip, .toolbar, #list .group")]
       .filter(el => el.offsetParent !== null).map(el => el.getBoundingClientRect());
     const hits = dir => {
@@ -1098,7 +1097,7 @@
       hiss(2.1, .45, .05);
       const pd = document.createElement("i");
       pd.className = "floor-puddle";
-      pd.style.left = (r.left + r.width / 2 + peeDir * PEE_REACH) + "px"; pd.style.top = (r.top + r.height * .64 + PEE_DROP) + "px";   // right where the stream lands
+      pd.style.left = (r.left + r.width * (peeDir < 0 ? 1 - PEE_FX : PEE_FX) + peeDir * PEE_REACH) + "px"; pd.style.top = (r.top + r.height * PEE_FY + PEE_DROP) + "px";   // right where the stream lands
       $("roam").appendChild(pd); setTimeout(() => pd.remove(), 6000);
     }
     setTimeout(() => c.classList.remove("stunt-" + kind), secs * 1000);
@@ -1449,106 +1448,183 @@
 
   // 10 wrong inputs in a session: Chaz laughs you out of it.
   const MAX_OVERLOAD = 10;
+  // 10/10 strikes: 1.5s in a wrecked, bloody shower room. GAME OVER gets sprayed on the tiles while Chaz hoses down
+  // the screen, then you land on the hazed wreck. (His full raging takeover is saved for punching him.)
+  const rookieLegs = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke-linecap="round"><path d="M-32 36 L-37 76 M32 36 L37 76" stroke="#0b1424" stroke-width="22"/><path d="M-32 36 L-37 76 M32 36 L37 76" stroke="#f0d6c2" stroke-width="13"/><path d="M-39 74 v8 M39 74 v8" stroke="#0b1424" stroke-width="22"/><path d="M-39 74 v8 M39 74 v8" stroke="#fbfcfd" stroke-width="13"/></g>`;   // on the far side of the bench
+  // the poor rookie on the bench, back to us, facing the wall, taking it on the head
+  function rookie(x, y) {
+    const INK = "#0b1424", PEE = "#ffd93b";
+    return `<g transform="translate(${x} ${y})"><g class="go-victim" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46 -8 H46 L50 24 Q26 32 4 24 L0 12 L-4 24 Q-26 32 -50 24Z" fill="#2c5d9e"/>
+      <path d="M-52 -66 Q-72 -44 -66 -6 L-50 -2 L-44 -34Z" fill="#c3ccd6"/>
+      <path d="M42 -68 L88 -46 L98 -90" fill="none" stroke-width="29"/><path d="M42 -68 L88 -46 L98 -90" fill="none" stroke="#c3ccd6" stroke-width="19"/>
+      <g fill="#f0d6c2"><rect x="94" y="-158" width="15" height="48" rx="7.5"/><rect x="82" y="-122" width="40" height="32" rx="11"/><path d="M92 -120 v12 M110 -120 v12 M118 -112 v9 M82 -106 q14 8 24 -2" fill="none" stroke-width="3.5"/></g>
+      <path d="M-24 -86 Q-56 -80 -54 -56 L-45 -6 Q0 6 45 -6 L54 -56 Q56 -80 24 -86 Q0 -76 -24 -86Z" fill="#c3ccd6"/>
+      <text y="-48" text-anchor="middle" font-family="Graduate, Bungee, Impact" font-size="17" fill="#d7263d" stroke="none">LOSER</text>
+      <text y="-17" text-anchor="middle" font-family="Graduate, Bungee, Impact" font-size="28" fill="${INK}" stroke="none">00</text>
+      <path d="M-12 -92 v12 h24 v-12" fill="#f0d6c2"/>
+      <circle cx="-39" cy="-114" r="14" fill="#f08a80"/><circle cx="39" cy="-114" r="14" fill="#f08a80"/>
+      <circle class="go-head" cy="-120" r="39" fill="#6b4a2f"/>
+      <path d="M-20 -96 q6 8 12 1 q8 8 16 0 q6 7 12 -1" fill="none" stroke-width="3"/>
+      <g class="go-soak" fill="${PEE}" stroke-width="4"><path d="M-33 -130 Q-24 -156 2 -154 Q30 -154 34 -130 Q30 -118 24 -128 L23 -106 Q18 -98 13 -106 L12 -130 Q6 -122 0 -128 L-2 -90 Q-8 -81 -13 -90 L-12 -128 Q-18 -120 -21 -126 L-23 -112 Q-28 -105 -32 -113Z"/><path d="M-48 -68 q12 -8 22 -2 l-2 30 q-5 7 -10 0 l-1 -20Z M26 -74 q14 -2 22 8 l-4 6 l-2 22 q-5 6 -9 0 l1 -26Z"/><path d="M-14 -142 q10 -7 22 -3" fill="none" stroke="#fffbd0"/></g>
+    </g>
+      <g class="go-stink" fill="none" stroke="#5f9e2f" stroke-width="5" stroke-linecap="round"><path d="M-74 -96 q-14 -14 0 -28 q14 -14 0 -28 M-96 -52 q-12 -12 0 -24 q12 -12 0 -24 M70 -176 q-12 -12 0 -24 q12 -12 0 -22"/></g>
+      <g class="go-flies" fill="#0b1424"><g transform="translate(-86 -138)"><ellipse rx="7" ry="5"/><ellipse cx="-4" cy="-7" rx="6" ry="4" fill="#fff" stroke="#0b1424" stroke-width="2"/></g><g transform="translate(80 -26)"><ellipse rx="6" ry="4.5"/><ellipse cx="4" cy="-6" rx="5" ry="3.5" fill="#fff" stroke="#0b1424" stroke-width="2"/></g></g></g>`;
+  }
+  // the start screen's wall (white tile, blood, plank wainscoting, the busted bench), turned into the shower
+  function showerWall() {
+    let seed = 7; const r = (lo, hi) => lo + (seed = (seed * 16807) % 2147483647) / 2147483647 * (hi - lo);   // same wreck every time
+    const n = v => v.toFixed(0), TW = 56, TH = 40, INK = "#0b1424", BLOOD = "#a50f1f", WOOD_DK = "#3d2412";
+    let grout = "", chips = "", cracks = "", planks = "";
+    for (let x = 0; x <= 1000; x += TW) grout += `M${x} 0V462`;
+    for (let y = 0; y <= 462; y += TH) grout += `M0 ${y}H1000`;
+    for (let i = 0; i < 9; i++) {                                            // a few tiles knocked out, a few cracked
+      const x = Math.floor(r(0, 17)) * TW, y = Math.floor(r(0, 11)) * TH;
+      chips += `<path d="M${x + 1} ${y + 1} h${TW - 2} l-${n(r(6, 22))} ${n(r(16, 30))} l-${n(r(8, 20))} -${n(r(2, 10))} L${x + 1} ${y + TH - 1}Z"/>`;
+      cracks += `<path d="M${n(r(30, 970))} ${n(r(20, 380))} l${n(r(-16, 16))} ${n(r(14, 26))} l${n(r(-22, 22))} ${n(r(8, 20))} l${n(r(-12, 12))} ${n(r(10, 22))}"/>`;
+    }
+    for (let x = 8; x < 1000; x += 76) planks += `<path d="M${x} 484V646" stroke="${WOOD_DK}" stroke-width="3"/><path d="M${x + 3} 484V646" stroke="#a87446" stroke-width="1.5"/><circle cx="${x + 30}" cy="496" r="3" fill="#2a1a0c"/>`;
+    const splat = (x, y, s) => {
+      let o = `<circle cx="${x}" cy="${y}" r="${s}"/>`;
+      for (let i = 0; i < 11; i++) { const a = r(0, 6.28), d = r(s * .8, s * 2.6); o += `<circle cx="${n(x + Math.cos(a) * d)}" cy="${n(y + Math.sin(a) * d)}" r="${n(r(2, s * .36))}"/>`; }
+      for (let i = 0; i < 4; i++) { const dx = x + r(-s * .8, s * .8), len = r(40, 150), w = r(4, 10); o += `<rect x="${n(dx)}" y="${y}" width="${n(w)}" height="${n(len)}" rx="${n(w / 2)}"/><circle cx="${n(dx + w / 2)}" cy="${n(y + len)}" r="${n(w * .8)}"/>`; }
+      return o;
+    };
+    const blood = splat(104, 150, 28) + splat(884, 338, 32) + splat(704, 78, 15);
+    const hand = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="26" ry="31"/>` +
+      [[-27, -38, -26], [-9, -50, -8], [11, -51, 8], [28, -40, 24], [-34, 0, -70]].map(([fx, fy, a]) => `<ellipse cx="${fx}" cy="${fy}" rx="7" ry="20" transform="rotate(${a} ${fx} ${fy})"/>`).join("") +
+      `<path d="M-18 22 C-24 70 -6 100 -16 128 L2 128 C4 98 20 76 18 24Z" opacity=".6"/></g>`;
+    const head = x => `<path d="M${x} 20 v22" stroke="${INK}" stroke-width="16"/><path d="M${x} 20 v22" stroke="#c3ccd6" stroke-width="8"/>
+      <path d="M${x - 13} 40 h26 l17 26 h-60Z" fill="#c3ccd6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+    const water = x => `<path class="go-water" d="M${x - 22} 76 l-22 190 M${x - 7} 78 l-8 230 M${x + 8} 78 l8 215 M${x + 23} 76 l22 180" stroke="#4fb0ff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".65"/>`;
+    return `<svg class="go-wall" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="go-grime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".55" stop-color="#eef1f4"/><stop offset="1" stop-color="#d4dbe3"/></linearGradient>
+        <linearGradient id="go-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6638"/><stop offset=".7" stop-color="#7d4f2a"/><stop offset="1" stop-color="#5e3a1e"/></linearGradient></defs>
+      <rect width="1000" height="700" fill="url(#go-grime)"/>
+      <path d="${grout}" stroke="#c5ced8" stroke-width="2" fill="none"/>
+      <g fill="#9aa3ad">${chips}</g>
+      <g fill="none" stroke="#7d8794" stroke-width="2.2" stroke-linecap="round">${cracks}</g>
+      <g fill="none" stroke="#12203a" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"><path d="M232 330 l18 18 M250 330 l-18 18 M780 190 l18 18 M798 190 l-18 18"/><circle cx="330" cy="360" r="13"/><circle cx="730" cy="270" r="13"/><path d="M252 352 Q290 420 322 374 M778 214 Q742 220 741 254" stroke-dasharray="8 8"/></g>
+      <g transform="translate(762 262) rotate(-7)" font-family="'Rubik Spray Paint', Bangers" fill="#12203a" opacity=".82"><text font-size="40" text-anchor="middle">YOU SUCK</text><path d="M-74 18 q70 14 150 -6 m-22 -12 l24 12 l-20 16" fill="none" stroke="#12203a" stroke-width="5" stroke-linecap="round"/></g>
+      <path d="M0 18 H1000" stroke="${INK}" stroke-width="16"/><path d="M0 18 H1000" stroke="#c3ccd6" stroke-width="8"/>
+      ${head(150)}${head(430)}${head(880)}
+      <g fill="${BLOOD}" opacity=".85">${blood}${hand(790, 372, 16)}</g>
+      <rect y="462" width="1000" height="184" fill="url(#go-wood)"/>
+      ${planks}
+      <path d="M0 463.5H1000" stroke="${WOOD_DK}" stroke-width="3"/><rect y="465" width="1000" height="10" fill="#8a5a32"/><rect y="475" width="1000" height="7" fill="#6b4223"/><path d="M0 483.5H1000" stroke="${WOOD_DK}" stroke-width="3"/>
+      <path d="M884 496 L906 490 L912 508 L928 494 L936 512 L958 502 L952 534 L964 548 L944 564 L952 592 L930 586 L920 612 L908 590 L888 602 L894 576 L878 562 L892 544 L880 522Z" fill="#1a0f08" stroke="#c99060" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M330 466 q60 -12 120 -2 q50 8 94 -4 l-2 10 q-44 14 -94 4 q-60 -8 -114 4Z M370 474 v44 q0 8 4 0 v-42 M432 470 v82 q0 9 5 0 v-80 M508 474 v36 q0 7 4 0 v-36" fill="${BLOOD}" stroke="${BLOOD}" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <rect y="646" width="1000" height="54" fill="#9aa3ad"/><path d="M0 646H1000" stroke="${INK}" stroke-width="5"/>
+      <path d="M560 678 q60 -30 150 -14 q96 4 74 24 q-60 20 -160 10 q-100 4 -64 -20Z" fill="${BLOOD}" opacity=".85"/>
+      <ellipse cx="700" cy="677" rx="36" ry="12" fill="#c3ccd6" stroke="${INK}" stroke-width="4"/><path d="M679 677 h42 M687 671 h26 M687 683 h26" stroke="${INK}" stroke-width="3"/>
+      <g transform="translate(318 574)" stroke-linejoin="round"><path d="M30 20 L46 78 M470 20 L488 76 M126 20 L118 50" stroke="${WOOD_DK}" stroke-width="16"/><path d="M30 20 L46 78 M470 20 L488 76 M126 20 L118 50" stroke="#7d4f2a" stroke-width="10"/>
+        <path d="M0 4 H138 L150 12 L158 0 L170 10 L184 2 H510 V24 H178 L166 18 L158 28 L146 20 L134 26 H0Z" fill="#a87446" stroke="${WOOD_DK}" stroke-width="3"/><path d="M400 4 q40 -8 80 4 q-30 10 -80 -4Z" fill="${BLOOD}"/><path d="M430 26 v16" stroke="${BLOOD}" stroke-width="5" stroke-linecap="round"/></g>
+    </svg><svg class="go-wall go-live" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      ${water(150)}${water(430)}${water(880)}
+      <path class="go-puddle" d="M506 660 q20 -20 68 -13 q30 -16 62 0 q58 -8 62 14 q-4 22 -52 17 q-30 15 -66 3 q-62 8 -74 -21Z" fill="#ffd93b" stroke="${INK}" stroke-width="5"/>
+      ${rookieLegs(600, 568)}
+      ${rookie(600, 564)}
+    </svg>`;
+  }
+  // THE pee, used everywhere: a thin inked cartoon stream lobbed from (x, y) by (dx, dy), ending in a big sloppy splash (radius R)
+  function toonPee(x, y, dx, dy, w, rise, word, R) {
+    const apex = Math.min(0, dy) - rise;                                     // one gravity arc: out from under him, up, and down onto the target
+    const arc = k => `M0 0 C ${dx * .3} ${apex * .62 - k * .5}, ${dx * .64} ${apex * 1.65 + k}, ${dx} ${dy}`;
+    const line = (d, cls, width) => `<path class="${cls}" pathLength="100" d="${d}" stroke-width="${width.toFixed(1)}"/>`;
+    const edge = w + Math.max(3, Math.min(7, w * .55));
+    const pose = (k, cls) => `<g class="${cls}">${line(arc(k), "ink", edge)}${line(arc(k), "juice", w)}<path class="shine" d="${arc(k)}" stroke-width="${(w * .3).toFixed(1)}"/></g>`;
+    const at = (a, d) => `${(dx + Math.cos(a) * d * R).toFixed(0)} ${(dy + Math.sin(a) * d * R * .9).toFixed(0)}`;
+    // splash crown: fat tongues fanning up out of the hit, each flinging a blob off its tip
+    const tongues = [-3.05, -2.4, -1.75, -1.1, -.45, .1];
+    const crown = `M${at(2.9, .5)} ` + tongues.map((a, i) => { const len = i % 2 ? 1.5 : 1.15; return `Q${at(a - .24, .5)} ${at(a - .07, len)} Q${at(a, len + .16)} ${at(a + .07, len)} Q${at(a + .1, .62)} ${at(a + .32, .52)}`; }).join(" ") + ` Q${at(1.1, .8)} ${at(1.9, .55)} Q${at(2.4, .8)} ${at(2.9, .5)}Z`;
+    const tips = tongues.map((a, i) => { const [cx, cy] = at(a, (i % 2 ? 1.5 : 1.15) + .42).split(" "); return `<circle cx="${cx}" cy="${cy}" r="${(R * (i % 2 ? .16 : .11)).toFixed(1)}"/>`; }).join("");
+    const star = Array.from({ length: 14 }, (_, i) => at(i * Math.PI / 7, i % 2 ? .28 : .66).replace(" ", ",")).join(" ");
+    const drop = i => {
+      const a = -3.35 + i * .34 + rand(-.12, .12), d = R * rand(1.5, 2.5), s = R * rand(.09, .18) / 11;
+      const fx = Math.cos(a) * d, fy = Math.sin(a) * d * .85;
+      return `<g class="fly" style="--dx:${fx.toFixed(0)}px;--dy:${fy.toFixed(0)}px;--ex:${(fx * 1.35).toFixed(0)}px;--ey:${(fy + R * 1.3).toFixed(0)}px;animation-delay:${(.16 + (i * 5 % 11) * .035).toFixed(2)}s"><path transform="translate(${dx} ${dy}) rotate(${(a * 180 / Math.PI + 90).toFixed(0)}) scale(${s.toFixed(2)})" d="M0 -19 C 5 -8 11 -2 11 5 A 11 11 0 0 1 -11 5 C -11 -2 -5 -8 0 -19Z"/></g>`;
+    };
+    return `<svg class="go-pee" aria-hidden="true" style="left:${x}px;top:${y}px;--o:${Math.max(1.6, Math.min(5, R * .075)).toFixed(1)}px">${pose(0, "pose a")}${pose(w * .9, "pose b")}
+      <g class="burst"><path d="${crown}"/>${tips}<polygon class="core" points="${star}"/></g>
+      ${Array.from({ length: 11 }, (_, i) => drop(i)).join("")}
+      ${word ? `<text x="${(dx * .4).toFixed(0)}" y="${(apex - R * .35).toFixed(0)}" font-size="${(R * .7).toFixed(0)}">${word}</text>` : ""}</svg>`;
+  }
+  // a flat cartoon splat on your side of the screen: outlined blob with a glint
+  function toonSplat() {
+    const bumps = Array.from({ length: 6 }, (_, i) => { const a = i * 1.047 + rand(-.3, .3), d = rand(20, 31); return [Math.cos(a) * d, Math.sin(a) * d * .8, rand(10, 19)]; }).concat([[0, 0, 28]]);
+    const dots = extra => bumps.map(([cx, cy, cr]) => `<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${(cr + extra).toFixed(0)}"/>`).join("");
+    const fling = Array.from({ length: 4 }, () => { const a = rand(0, 6.28), d = rand(45, 58); return `<circle cx="${(Math.cos(a) * d).toFixed(0)}" cy="${(Math.sin(a) * d).toFixed(0)}" r="${rand(4, 8).toFixed(0)}" fill="#ffd93b" stroke="#0b1424" stroke-width="4"/>`; }).join("");
+    return `<svg viewBox="-60 -60 120 120">${fling}<path d="M-9 20 v30 a9 9 0 0 0 18 0 v-30Z" fill="#ffd93b" stroke="#0b1424" stroke-width="5"/><g fill="#0b1424">${dots(5)}</g><g fill="#ffd93b">${dots(0)}</g><path d="M-20 -6 q3 -16 19 -19" fill="none" stroke="#fffbd0" stroke-width="7" stroke-linecap="round"/><circle cx="-23" cy="6" r="4" fill="#fffbd0"/></svg>`;
+  }
+  const SPRAY_FONT = "'Rubik Spray Paint'";
+  let wallArt = "";                                        // built once, while the browser is idle
+  (window.requestIdleCallback || (f => setTimeout(f, 800)))(() => { wallArt ||= showerWall(); document.fonts?.load(`100px ${SPRAY_FONT}`).catch(() => {}); });
   function selfDestruct() {
     locked = true;
     S.selfDestructed = true;
     ST.hazed++; saveStats();
     $("card").classList.add("wrong");
     setFeedback(DESTRUCT_LINE, "bad", "laugh");
-    // Phase 1 (2s): a barrage of every insult Chaz threw at you, slammed on screen one after another
-    const said = [...new Set(S.said || [])].reverse();
-    const lines = [...said, ...BARRAGE_FILL.filter(l => !said.includes(l))].slice(0, 6);
-    const P1 = 1500;   // phase 1: hysterical laughing; phase 2 (to 4s): psycho laugh-crying
-    document.body.classList.add("hazing", "hz-barrage", "hz-rage");
-    hazePrank();
-    bloodRun($("hazed"), 12);
-    setTimeout(() => peeArc($("hazed"), document.querySelector("#hazed .hz-chaz"), 1.25), 200);
-    setTimeout(() => peeArc($("hazed"), document.querySelector("#hazed .hz-cry img"), 2.2), P1 + 50);
-    siren(2);
-    lines.forEach((line, i) => setTimeout(() => {
-      const el = $("hz-line");
-      el.textContent = line.toUpperCase();
-      el.style.setProperty("--tilt", (Math.random() * 16 - 8).toFixed(1) + "deg");
-      el.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
-      restartAnim(el, "slam");
-      thump();
-      if (i % 2 === 0) hzCrack();
-      { const bx = rand(.08, .92) * innerWidth, by = rand(.1, .9) * innerHeight; bigSplat($("hazed"), bx, by); splatter(bx, by, 4, $("hazed")); splatSnd(0, .08); }
-      // psycho: every insult also sticks to the screen somewhere, Chaz lunges at you, the scene punches in
-      const fl = document.createElement("div");
-      fl.className = "hz-float"; fl.textContent = line.toUpperCase();
-      fl.style.left = rand(4, 70).toFixed(0) + "%"; fl.style.top = rand(6, 86).toFixed(0) + "%";
-      fl.style.setProperty("--rot", rand(-24, 24).toFixed(0) + "deg");
-      fl.style.setProperty("--fs", rand(18, 44).toFixed(0) + "px");
-      $("hazed").appendChild(fl);
-      restartAnim(document.querySelector("#hazed .hz-chaz"), "lunge");
-      restartAnim($("hazed"), "punch-in");
-    }, i * (P1 / lines.length)));
-    // PHASE 1: he can't stop laughing. face flips laugh-cry / psycho grin, HAHAHA everywhere
-    const hzImg = document.querySelector("#hazed .hz-chaz");
-    let flick = 0;
-    const flicker = setInterval(() => { hzImg.src = FACES[++flick % 2 ? "psycho" : "laugh"]; }, 330);
-    const HAHA = ["HAHAHA!", "HAHAHAHAHA", "HA HA HA", "AHAHAHA!", "HEHEHEHE", "BWAHAHA!"];
-    for (let t = 0; t < P1; t += 220) setTimeout(() => { hzBurst(rnd(HAHA), "haha"); if (Math.random() < .7) sndLaugh(); }, t);
-    setTimeout(() => { clearInterval(flicker); hzImg.src = FACES.laugh; }, P1);
-    // PHASE 2: psycho laugh-crying. sobbing in rage, then cracking up again, back and forth
-    setTimeout(() => {
-      document.body.classList.remove("hz-barrage");
-      siren(2); quake(true);
-      const cryImg = document.querySelector("#hazed .hz-cry img");
-      let k = 0;
-      const swap = setInterval(() => { cryImg.src = ++k % 2 ? FACES.laugh : "assets/chaz/chaz-ragecry.svg"; }, 300);
-      setTimeout(() => { clearInterval(swap); cryImg.src = "assets/chaz/chaz-ragecry.svg"; }, 4000 - P1 - 100);
-      const LINES2 = [["*SOB*", "sob"], ["HAHAHA", "haha"], ["WAAAAH!", "sob"], ["HAHA... *SNIFF*", "haha"], ["WHY ARE YOU LIKE THIS", "sob"], ["HAHAHAHA!!", "haha"], ["*HIC* HAHA", "sob"], ["I'M CRYING. YOU SUCK.", "haha"]];
-      LINES2.forEach(([txt, kind], i) => setTimeout(() => {
-        hzBurst(txt, kind);
-        if (kind === "sob") sob(); else sndLaugh();
-        thump();
-        if (i % 2 === 0) bigSplat($("hazed"), rand(.05, .95) * innerWidth, rand(.05, .95) * innerHeight, rand(90, 220));
-      }, i * 290));
-    }, P1);
-    later(() => { document.body.classList.remove("hazing", "hz-barrage", "hz-rage"); $("hazed").querySelectorAll(".piss, .screen-crack, .hz-float, .pee-arc, .hz-burst, .gore, .blood-run, .splat-stick, .drop-fly").forEach(n => n.remove()); document.querySelector("#hazed .hz-chaz").src = FACES.jacked; endSession(); }, 4000);
+    const quick = reduceMotion, END = 1500, AIM = 300;
+    const el = document.createElement("div");
+    el.id = "gameover";
+    el.innerHTML = `${wallArt ||= showerWall()}
+      <div class="go-spray" role="img" aria-label="Game over"><span>GAME</span><span>OVER</span></div>
+      <img class="go-chaz" src="${FACES.laugh}" alt="" />`;
+    document.body.appendChild(el);
+    document.body.classList.add("gameover");
+    hiss(.4, .05, .05); thump(); sndLaugh(.25);
+    const mine = tok;
+    setTimeout(() => {                       // Chaz takes aim at the glass: you
+      if (quick || !el.isConnected) return;
+      const chaz = el.querySelector(".go-chaz");              // layout position: unaffected by his pop-in animation
+      const x = chaz.offsetLeft + chaz.offsetWidth * PEE_FX, y = chaz.offsetTop + chaz.offsetHeight * PEE_FY;
+      const w = Math.max(7, Math.min(13, chaz.offsetHeight * .03)), R = Math.max(40, Math.min(96, chaz.offsetHeight * .2));
+      const head = el.querySelector(".go-head").getBoundingClientRect();        // right on the rookie's head
+      const ix = head.left + head.width * .4, iy = head.top + head.height * .06, phone = innerWidth <= 520;
+      el.insertAdjacentHTML("beforeend", toonPee(x, y, ix - x, iy - y, w, Math.max(45, Math.min(95, (ix - x) * .2)), phone ? "" : "PSSSHH!", R));
+      const say = (cls, text, left, topPx) => { const b = document.createElement("b"); b.className = "go-say " + cls; b.textContent = text; b.style.left = left + "px"; b.style.top = topPx + "px"; el.appendChild(b); };
+      say("chaz", "HOLD STILL, DUMBASS!", Math.max(8, chaz.offsetLeft + chaz.offsetWidth * .04), chaz.offsetTop - (phone ? 96 : 48));
+      say("rookie", "@#$%&!!", phone ? innerWidth - 108 : head.right + R * 1.2, phone ? head.top - R * 2.3 : head.bottom);
+      say("fart", "PFFRRT!", Math.max(4, chaz.offsetLeft + chaz.offsetWidth * .02), chaz.offsetTop + chaz.offsetHeight * .8);
+      hiss((END - AIM) / 1000, 0, .2);
+      for (let i = 0; i < 7; i++) setTimeout(() => {               // and the overspray hits the screen, clear of the rookie and the trash talk
+        const wet = document.createElement("i"), right = i % 3 !== 2;
+        wet.className = "go-wet";
+        wet.style.left = ix + (right ? rand(190, 350) : -rand(110, 190)) + "px";
+        wet.style.top = iy + (right ? rand(-110, 110) : rand(70, 170)) + "px";
+        wet.style.setProperty("--s", rand(34, phone ? 66 : 108).toFixed(0) + "px");
+        wet.innerHTML = toonSplat();
+        el.appendChild(wet);
+      }, 240 + i * 100);
+    }, AIM);
+    setTimeout(() => el.isConnected && document.body.classList.add("covered"), 120);
+    setTimeout(() => { document.body.classList.remove("covered"); el.classList.add("out"); }, END - 140);
+    setTimeout(() => {                       // always clear the screen, even if the run was reset underneath it
+      el.remove(); document.body.classList.remove("gameover", "covered");
+      if (mine === tok) endSession();
+    }, END);
   }
-
-  // big text bursts around Chaz: laughs (white/red) or sobs (tear blue)
-  function hzBurst(text, kind) {
-    const b = document.createElement("div");
-    b.className = "hz-burst " + kind;
-    b.textContent = text;
-    const a = Math.random() * Math.PI * 2, r = rand(.18, .36);
-    b.style.left = (50 + Math.cos(a) * r * 100).toFixed(1) + "%";
-    b.style.top = (46 + Math.sin(a) * r * 80).toFixed(1) + "%";
-    b.style.setProperty("--rot", rand(-22, 22).toFixed(0) + "deg");
-    b.style.setProperty("--fs", rand(30, 64).toFixed(0) + "px");
-    $("hazed").appendChild(b);
-    setTimeout(() => b.remove(), 1100);
-  }
-  // a wobbly, descending sob
-  function sob() { [0, .09, .18].forEach((d, i) => tone(520 - i * 70, .14, "triangle", d, .05)); }
 
   // Chaz's parting gift: a cartoon piss prank all over your screen (streams from above, splats, drips, a rising puddle)
-  function hazePrank(where = $("hazed"), secs = 3.6) {
+  function hazePrank(where, secs = 3.6) {
     const layer = document.createElement("div");
     layer.className = "piss";
     let html = "";
-    for (let i = 0; i < 0; i++) html += `<i class="stream" style="--x:${(12 + i * 15 + Math.random() * 6).toFixed(0)}%;--d:${(.25 + Math.random() * .5).toFixed(2)}s;--w:${(6 + Math.random() * 6).toFixed(0)}px"></i>`;
-    for (let i = 0; i < 16; i++) html += `<i class="psplat" style="--x:${(Math.random() * 94 + 3).toFixed(0)}%;--y:${(Math.random() * 70 + 5).toFixed(0)}%;--s:${(40 + Math.random() * 90).toFixed(0)}px;--d:${(.4 + Math.random() * 2.6).toFixed(2)}s"></i>`;
+    for (let i = 0; i < 16; i++) html += `<i class="psplat" style="--x:${(Math.random() * 94 + 3).toFixed(0)}%;--y:${(Math.random() * 70 + 5).toFixed(0)}%;--s:${(40 + Math.random() * 90).toFixed(0)}px;--d:${(.4 + Math.random() * 2.6).toFixed(2)}s">${toonSplat()}</i>`;
     for (let i = 0; i < 12; i++) html += `<i class="pdrip" style="--x:${(Math.random() * 96 + 2).toFixed(0)}%;--y:${(Math.random() * 50).toFixed(0)}%;--d:${(.6 + Math.random() * 2.6).toFixed(2)}s"></i>`;
     html += `<i class="puddle"></i><span class="piss-tag">HAZED. LITERALLY.</span>`;
     layer.innerHTML = html;
     where.appendChild(layer);
     hiss(secs, .25);
   }
-  // Chaz's own arc: a wobbling yellow stream from under his shirt hem, aimed at the glass, splashing where it hits.
-  // It follows him while he shakes. Splats pile up around the impact point.
+  // Chaz's arc: the same cartoon stream, from under his shirt hem. It follows him while he moves.
   function peeArc(container, anchor, secs, small = false, facing = 0) {
     if (!anchor || !container) return;
     const dir = facing || (Math.random() < .5 ? 1 : -1);
-    const el = document.createElement("div");
-    el.className = "pee-arc" + (small ? " small" : "");
-    el.innerHTML = `<svg viewBox="0 -140 340 300"><path class="pee-core" d="M0 0 C 50 -120, 200 -130, 320 60"/><path class="pee-hi" d="M0 0 C 50 -120, 200 -130, 320 60"/></svg><i class="pee-splash"></i>`;
-    el.style.setProperty("--dir", dir);
-    container.appendChild(el);
+    const dx = dir * (small ? PEE_REACH : 320), dy = small ? PEE_DROP : 60;
+    container.insertAdjacentHTML("beforeend", toonPee(0, 0, dx, dy, small ? 4.5 : 12, small ? 30 : 90, small ? "" : "PSSSHH!", small ? 19 : 76));
+    const el = container.lastElementChild;
     const layer = container.querySelector(".piss");
     const end = Date.now() + secs * 1000;
     let lastSplat = 0;
@@ -1556,40 +1632,19 @@
       if (!el.isConnected) return;
       const r = anchor.getBoundingClientRect();
       if (r.width) {
-        const x = r.left + r.width * .5, y = r.top + r.height * .64;
-        el.style.left = x + "px"; el.style.top = y + "px";
-        // spray: droplets bursting off where the stream hits (spawned every ~45ms, not every frame)
-        const sc = small ? .45 : 1, ix = x + dir * 320 * sc, iy = y + 60 * sc;
-        const now2 = Date.now(), burst = now2 - (el._lastDrop || 0) > 45 ? (small ? 1 : 2) : 0;
-        if (burst) el._lastDrop = now2;
-        for (let n = 0; n < burst; n++) {
-          const dp = document.createElement("i");
-          dp.className = "pee-drop";
-          dp.style.left = ix + "px"; dp.style.top = iy + "px";
-          dp.style.setProperty("--dx", (rand(-50, 50) * sc).toFixed(0) + "px");
-          dp.style.setProperty("--dy", (rand(-70, -20) * sc).toFixed(0) + "px");
-          dp.style.setProperty("--sz", (rand(4, 9) * (small ? .7 : 1)).toFixed(1) + "px");
-          container.appendChild(dp); setTimeout(() => dp.remove(), 600);
-        }
-        if (layer && Date.now() - lastSplat > 140) {               // keep splatting around the impact point
+        const x = r.left + r.width * (small && dir < 0 ? 1 - PEE_FX : PEE_FX), y = r.top + r.height * PEE_FY;   // roaming, he turns to face his aim
+        if (el._x !== x || el._y !== y) { el._x = x; el._y = y; el.style.left = x + "px"; el.style.top = y + "px"; }
+        if (layer && Date.now() - lastSplat > 160) {               // keep splatting around the impact point
           lastSplat = Date.now();
           const sp = document.createElement("i");
-          sp.className = "psplat";
-          sp.style.cssText = `--x:${x + dir * (320 + rand(-40, 40))}px;--y:${y + 60 + rand(-40, 40)}px;--s:${rand(40, 110).toFixed(0)}px;--d:0s;left:var(--x);top:var(--y)`;
+          sp.className = "psplat hit";
+          sp.style.cssText = `--x:${x + dx + rand(-60, 60)}px;--y:${y + dy + rand(-60, 60)}px;--s:${rand(36, 90).toFixed(0)}px;--d:0s`;
+          sp.innerHTML = toonSplat();
           layer.appendChild(sp);
         }
       }
       if (Date.now() < end) requestAnimationFrame(follow); else { el.classList.add("stop"); setTimeout(() => el.remove(), 350); }
     })();
-  }
-
-  function hzCrack() {
-    const k = document.createElement("div");
-    k.className = "screen-crack";
-    k.style.left = (Math.random() * 90 + 5) + "%"; k.style.top = (Math.random() * 80 + 10) + "%";
-    k.style.setProperty("--size", Math.round(rand(180, 380)) + "px");
-    k.style.setProperty("--rot", Math.floor(Math.random() * 360) + "deg");
-    $("hazed").appendChild(k);
   }
 
   // keyPress = a wrong input (wrong key, beg, chicken out, "I didn't"). Every one raises rage;
