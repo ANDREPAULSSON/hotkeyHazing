@@ -1947,7 +1947,38 @@
           `<span class="name">${name}</span><span class="mine">${altsHTML(s.alts)}</span></div>`;
       }).join("")}</div>`;
     }).join("") || `<p class="hint">No matches.</p>`;
+    packList();
   }
+  // Pinboard layout: category cards are dealt into columns so the columns end up about the same height
+  const CARD_MIN = 340, CARD_GAP = 14;
+  function packList() {
+    const list = $("list"), width = list.clientWidth;
+    const groups = [...list.querySelectorAll(".group")];
+    if (!width || !groups.length) return;                    // hidden: the ResizeObserver packs it once shown
+    groups.forEach((g, i) => g.dataset.i ??= i);
+    groups.sort((a, b) => a.dataset.i - b.dataset.i);
+    const cols = Array.from({ length: Math.max(1, Math.floor((width + CARD_GAP) / (CARD_MIN + CARD_GAP))) }, () => {
+      const c = document.createElement("div"); c.className = "col"; return c;
+    });
+    list.replaceChildren(...cols);
+    cols[0].append(...groups);                               // measure at the real column width
+    const heights = groups.map(g => g.offsetHeight), filled = cols.map(() => 0);
+    const dealt = cols.map(() => []);
+    groups.map((g, i) => i).sort((a, b) => heights[b] - heights[a]).forEach(i => {    // tallest first = most even bottoms
+      const c = filled.indexOf(Math.min(...filled));
+      dealt[c].push(i); filled[c] += heights[i] + CARD_GAP;
+    });
+    // keep the usual reading order: down each column, and the column holding the first category goes left
+    dealt.forEach(d => d.sort((a, b) => a - b));
+    dealt.sort((a, b) => (a[0] ?? 1e9) - (b[0] ?? 1e9));
+    dealt.forEach((d, c) => cols[c].append(...d.map(i => groups[i])));
+  }
+  let packedWidth = 0;
+  new ResizeObserver(() => {
+    const w = $("list").clientWidth;
+    if (w && w !== packedWidth) { packedWidth = w; requestAnimationFrame(packList); }
+  }).observe($("list"));
+  document.fonts?.ready.then(packList);
   $("search").addEventListener("input", renderList);
   $("list").addEventListener("click", e => {
     const b = e.target.closest(".fav"); if (!b) return;

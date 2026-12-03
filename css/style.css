@@ -5580,3 +5580,12 @@ img, svg { -webkit-user-drag: none; }
 button { touch-action: manipulation; }                       /* rapid taps never zoom the page */
 /* mid-run the scenery is just scenery: no hover, no clicks */
 body.in-game header .brand, body.in-game #view-play .hud, body.in-game #view-play .lb, body.in-game #view-play .lb * { pointer-events: none !important; }
+
+/* =====================================================================
+   PLAYBOOK as a pinboard (masonry): cards stack tight in columns, each at
+   its own height, so a short card never leaves a hole beside a tall one.
+   packList() in app.js deals them into the columns.
+   ===================================================================== */
+#list { display: flex !important; align-items: flex-start; gap: 14px; }
+#list .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+#list .group { margin: 0 !important; flex: none; }
