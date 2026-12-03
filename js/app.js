@@ -1298,6 +1298,42 @@
   }
   $("chad-face").addEventListener("mousedown", punchChaz);
 
+  // one swing of the bat into the screen: lunge, POW, cracked glass, blood
+  function chazWhack(layer, big, x, y, n) {
+    const bat = big.querySelector(".md-bat");
+    big.style.setProperty("--dx", ((x - innerWidth / 2) * .35).toFixed(0) + "px");
+    big.style.setProperty("--dy", ((y - innerHeight / 2) * .35).toFixed(0) + "px");
+    big.style.setProperty("--rot", (x < innerWidth / 2 ? -14 : 14) + "deg");
+    restartAnim(big, "hit");
+    bat.classList.remove("swing", "swing-back"); void bat.offsetWidth;
+    bat.classList.add(n % 2 ? "swing-back" : "swing");
+    const w = document.createElement("div");
+    w.className = "pow whack"; w.textContent = rnd(WHACKS);
+    w.style.left = x + "px"; w.style.top = y + "px";
+    w.style.setProperty("--s", (1.3 + Math.random() * .8).toFixed(2));
+    w.style.setProperty("--tilt", (Math.random() * 30 - 15).toFixed(0) + "deg");
+    $("splat").appendChild(w); setTimeout(() => w.remove(), 700);
+    const k = document.createElement("div");
+    k.className = "screen-crack";
+    k.style.left = x + "px"; k.style.top = y + "px";
+    k.style.setProperty("--size", Math.round(rand(160, 360)) + "px");
+    k.style.setProperty("--rot", Math.floor(Math.random() * 360) + "deg");
+    layer.insertBefore(k, big);
+    bigSplat(layer, x + rand(-40, 40), y + rand(-40, 40), rand(110, 260));
+    splatter(x, y, 3, layer); splatSnd(.05, .08);
+    if (vis($("card"))) { const cr = $("card").getBoundingClientRect(); addCrack(rand(20, cr.width - 20), rand(20, cr.height - 20), 9); }
+    whooshSnd(0, .12, .05); batSnd(.08);
+  }
+  function chazLayer() {                                     // raging Chaz + bat, over everything
+    const layer = document.createElement("div");
+    layer.id = "meltdown";
+    layer.innerHTML = `<div class="md-chaz"><img src="${FACES.psycho}" alt="" /><span class="md-bat">${document.querySelector(".chaz-bat svg").outerHTML}</span></div><div class="md-line"></div><div class="md-flash"></div>`;
+    document.body.appendChild(layer);
+    document.body.classList.add("meltdown");
+    const big = layer.querySelector(".md-chaz"), line = layer.querySelector(".md-line");
+    const say = t => { line.textContent = t; line.style.setProperty("--tilt", (Math.random() * 12 - 6).toFixed(1) + "deg"); restartAnim(line, "slam"); };
+    return { layer, big, say };
+  }
   // ----- 10 punches in a row: Chaz snaps. 3 seconds of him wrecking the whole screen, then the game resets -----
   const MELTDOWN_LINES = ["THAT'S IT.", "YOU'RE DEAD, NERD!", "I'LL BREAK EVERYTHING!", "AAAAARGH!!", "NOBODY PUNCHES CHAZ!"];
   let melting = false;
@@ -1305,14 +1341,7 @@
     melting = true; streak = 0; punches = 0;
     tok++;                                                   // freeze the game: cancels pending timers
     const quick = reduceMotion, total = 4400;
-    const layer = document.createElement("div");
-    layer.id = "meltdown";
-    const batSvg = document.querySelector(".chaz-bat svg").outerHTML;
-    layer.innerHTML = `<div class="md-chaz"><img src="${FACES.psycho}" alt="" /><span class="md-bat">${batSvg}</span></div><div class="md-line"></div><div class="md-flash"></div>`;
-    document.body.appendChild(layer);
-    document.body.classList.add("meltdown");
-    const big = layer.querySelector(".md-chaz"), line = layer.querySelector(".md-line"), bat = layer.querySelector(".md-bat");
-    const say = (t) => { line.textContent = t; line.style.setProperty("--tilt", (Math.random() * 12 - 6).toFixed(1) + "deg"); restartAnim(line, "slam"); };
+    const { layer, big, say } = chazLayer();
     say(MELTDOWN_LINES[0]); sndLaugh(); siren(3);
     bloodRun(layer, 14, quick ? 0 : 500);
     // punch the screen all over: POW + a glass crack each hit, faster and faster
@@ -1320,29 +1349,7 @@
     while (t < 2300) {
       const at = t, n = i++;
       setTimeout(() => {
-        const x = n === 0 ? x0 : rand(40, innerWidth - 40), y = n === 0 ? y0 : rand(40, innerHeight - 40);
-        big.style.setProperty("--dx", ((x - innerWidth / 2) * .35).toFixed(0) + "px");
-        big.style.setProperty("--dy", ((y - innerHeight / 2) * .35).toFixed(0) + "px");
-        big.style.setProperty("--rot", (x < innerWidth / 2 ? -14 : 14) + "deg");
-        restartAnim(big, "hit");
-        bat.classList.remove("swing", "swing-back"); void bat.offsetWidth;
-        bat.classList.add(n % 2 ? "swing-back" : "swing");
-        const w = document.createElement("div");
-        w.className = "pow whack"; w.textContent = rnd(WHACKS);
-        w.style.left = x + "px"; w.style.top = y + "px";
-        w.style.setProperty("--s", (1.3 + Math.random() * .8).toFixed(2));
-        w.style.setProperty("--tilt", (Math.random() * 30 - 15).toFixed(0) + "deg");
-        $("splat").appendChild(w); setTimeout(() => w.remove(), 700);
-        const k = document.createElement("div");
-        k.className = "screen-crack";
-        k.style.left = x + "px"; k.style.top = y + "px";
-        k.style.setProperty("--size", Math.round(rand(160, 360)) + "px");
-        k.style.setProperty("--rot", Math.floor(Math.random() * 360) + "deg");
-        layer.insertBefore(k, big);
-        bigSplat(layer, x + rand(-40, 40), y + rand(-40, 40), rand(110, 260));
-        splatter(x, y, 3, layer); splatSnd(.05, .08);
-        if (vis($("card"))) { const cr = $("card").getBoundingClientRect(); addCrack(rand(20, cr.width - 20), rand(20, cr.height - 20), 9); }
-        whooshSnd(0, .12, .05); batSnd(.08);
+        chazWhack(layer, big, n === 0 ? x0 : rand(40, innerWidth - 40), n === 0 ? y0 : rand(40, innerHeight - 40), n);
         if (n % 4 === 3) say(MELTDOWN_LINES[1 + (n >> 2) % (MELTDOWN_LINES.length - 1)]);
       }, quick ? 0 : at);
       t += Math.max(120, 300 - i * 16);
@@ -1565,16 +1572,108 @@
     ST.hazed++; saveStats();
     $("card").classList.add("wrong");
     setFeedback(DESTRUCT_LINE, "bad", "laugh");
-    const quick = reduceMotion, END = 1500, AIM = 300;
+    // ONE scene: the shower waits behind the game, Chaz bats holes through to it, the screen gives way,
+    // and the same Chaz hops into his spot
+    const quick = reduceMotion, HIT = quick ? 0 : 1000, END = HIT + 1500, AIM = 300;
     const el = document.createElement("div");
     el.id = "gameover";
-    el.innerHTML = `${wallArt ||= showerWall()}
-      <div class="go-spray" role="img" aria-label="Game over"><span>GAME</span><span>OVER</span></div>
-      <img class="go-chaz" src="${FACES.laugh}" alt="" />`;
+    el.innerHTML = `<div class="go-room">${wallArt ||= showerWall()}</div>
+      <div class="go-chaz"><img src="${quick ? FACES.laugh : FACES.psycho}" alt="" /></div>`;
     document.body.appendChild(el);
-    document.body.classList.add("gameover");
-    hiss(.4, .05, .05); thump(); sndLaugh(.25);
+    document.body.classList.add("gameover");                   // keys are dead from here until the wreck is up
+    melting = true;                                            // no punching or stunts while he's busy
     const mine = tok;
+    const done = () => { el.remove(); melting = false; document.body.classList.remove("gameover", "covered"); };
+    if (!quick) batThrough(el);
+    setTimeout(() => {
+      if (mine !== tok) return done();                         // run was reset underneath it
+      el.classList.add("revealed");
+      el.insertAdjacentHTML("beforeend", `<div class="go-spray" role="img" aria-label="Game over"><span>GAME</span><span>OVER</span></div>`);
+      hiss(.4, .05, .05); thump(); sndLaugh(.25);
+      playShower(el, mine, END - HIT, AIM, quick, done);
+    }, HIT);
+  }
+  // a jagged hole punched through the screen
+  function jagHole(x, y, r) {
+    const pts = Array.from({ length: 15 }, (_, i) => { const a = i * Math.PI * 2 / 15, d = r * (i % 2 ? rand(.55, .8) : rand(1, 1.4)); return `${(x + Math.cos(a) * d).toFixed(0)} ${(y + Math.sin(a) * d).toFixed(0)}`; });
+    return `M${pts.join("L")}Z`;
+  }
+  // the screen itself giving way: jagged holes with splits running off them, then everything drops out in shards
+  function screenBreaker(layer) {
+    layer.insertAdjacentHTML("beforeend", `<svg class="go-holes" aria-hidden="true"><path class="rays"/><path class="edge"/><path class="glint"/></svg>`);
+    const svg = layer.lastElementChild, rim = svg.querySelectorAll(".edge, .glint"), rays = svg.querySelector(".rays"), holes = [];
+    let splits = "";
+    const fracture = (x, y, r) => Array.from({ length: 7 }, (_, i) => {                 // jagged splits running out from the rim
+      let a = i * .9 + rand(-.25, .25), d = r * 1.05, path = `M${(x + Math.cos(a) * d).toFixed(0)} ${(y + Math.sin(a) * d).toFixed(0)}`;
+      for (let k = 0; k < 3; k++) { a += rand(-.22, .22); d += r * rand(.22, .42); path += `L${(x + Math.cos(a) * d).toFixed(0)} ${(y + Math.sin(a) * d).toFixed(0)}`; }
+      return path;
+    }).join("");
+    return {
+      punch(x, y, r) {                                       // returns every hole so far, as one path
+        holes.push(jagHole(x, y, r));
+        const all = holes.join("");
+        rim.forEach(p => p.setAttribute("d", all));
+        rays.setAttribute("d", splits += fracture(x, y, r));
+        return all;
+      },
+      shatter() {
+        svg.remove();
+        const cw = innerWidth / 5, ch = innerHeight / 4;
+        for (let i = 0; i < 20; i++) {
+          const sh = document.createElement("i");
+          sh.className = "go-shard";
+          sh.style.cssText = `left:${(i % 5) * cw}px;top:${Math.floor(i / 5) * ch}px;width:${cw * 1.15}px;height:${ch * 1.15}px;clip-path:polygon(${rand(0, 35).toFixed(0)}% 0, 100% ${rand(15, 70).toFixed(0)}%, ${rand(20, 70).toFixed(0)}% 100%)`;
+          layer.appendChild(sh);
+          const away = ((i % 5) - 2) * cw * rand(.5, 1.1);
+          sh.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${away}px, ${rand(.45, 1) * innerHeight}px) rotate(${rand(-200, 200)}deg) scale(.7)`, opacity: 0 }], { duration: rand(300, 430), easing: "cubic-bezier(.35, 0, .8, .6)", fill: "forwards" });
+          setTimeout(() => sh.remove(), 440);
+        }
+      },
+    };
+  }
+  // 1s: Chaz takes the screen and beats it in. Every swing opens a hole into the shower; the last one drops the lot
+  function batThrough(el) {
+    const room = el.querySelector(".go-room"), actor = el.querySelector(".go-chaz");
+    actor.insertAdjacentHTML("beforeend", `<span class="go-bat">${document.querySelector(".chaz-bat svg").outerHTML}</span>`);
+    const screen = screenBreaker(el);
+    el.insertAdjacentHTML("beforeend", `<b class="go-shout">GIMME THAT SCREEN!</b>`);
+    const bat = actor.querySelector(".go-bat"), shout = el.querySelector(".go-shout");
+    const k = Math.max(1, Math.min(2, Math.min(innerWidth * .42, 320) / actor.offsetWidth));
+    const tx = innerWidth / 2 - actor.offsetLeft - actor.offsetWidth / 2, ty = innerHeight * .56 - actor.offsetTop - actor.offsetHeight / 2;
+    const pose = (dx = 0, dy = 0, rot = 0, s = 1) => `translate(${(tx + dx).toFixed(0)}px, ${(ty + dy).toFixed(0)}px) rotate(${rot}deg) scale(${(k * s).toFixed(2)})`;
+    actor.style.transform = pose();
+    actor.animate([{ transform: pose(0, 0, -30, .15) }, { transform: pose() }], { duration: 150, easing: "cubic-bezier(.2, 1.6, .4, 1)" });
+    siren(1);
+    const base = Math.min(innerWidth, innerHeight);
+    [[.22, .3], [.78, .66], [.74, .22], [.18, .74], [.5, .2]].forEach(([fx, fy], n) => setTimeout(() => {
+      if (!el.isConnected) return;
+      const x = innerWidth * fx + rand(-30, 30), y = innerHeight * fy + rand(-30, 30);
+      room.style.clipPath = `path("${screen.punch(x, y, base * (.13 + n * .028))}")`;
+      const pow = document.createElement("div");
+      pow.className = "pow whack"; pow.textContent = rnd(WHACKS);
+      pow.style.left = x + "px"; pow.style.top = y + "px";
+      pow.style.setProperty("--s", rand(1.3, 2).toFixed(2)); pow.style.setProperty("--tilt", rand(-15, 15).toFixed(0) + "deg");
+      el.appendChild(pow);
+      actor.animate([{ transform: pose() }, { transform: pose((x - innerWidth / 2) * .35, (y - innerHeight / 2) * .35, x < innerWidth / 2 ? -14 : 14, 1.16), offset: .45 }, { transform: pose() }], { duration: 145, easing: "ease-out" });
+      bat.animate([{ transform: `rotate(${n % 2 ? 70 : -130}deg)` }, { transform: `rotate(${n % 2 ? -125 : 80}deg)` }], { duration: 110, easing: "cubic-bezier(.6, 0, .3, 1)", fill: "forwards" });
+      el.animate([{ translate: "0 0" }, { translate: "-9px 6px" }, { translate: "7px -5px" }, { translate: "0 0" }], { duration: 130 });
+      batSnd(0); splatSnd(.05, .06);
+    }, 150 + n * 145));
+    setTimeout(() => { shout.textContent = "AAAAARGH!!"; sndLaugh(); }, 520);
+    setTimeout(() => {                                         // the finishing blow: the whole game falls out in shards
+      if (!el.isConnected) return;
+      room.style.clipPath = "none";
+      el.querySelectorAll(".pow, .go-shout").forEach(n => n.remove());
+      screen.shatter();
+      thump(); whooshSnd(0, .25, .09); batSnd(.04);
+      // he flings the bat and hops straight into his spot
+      bat.animate([{ transform: bat.style.transform || "rotate(80deg)", opacity: 1 }, { transform: "translate(60vw, -60vh) rotate(900deg)", opacity: 0 }], { duration: 340, easing: "ease-out", fill: "forwards" });
+      actor.style.transform = "";
+      actor.animate([{ transform: pose() }, { transform: `translate(${(tx * .45).toFixed(0)}px, ${(ty * .45 - 110).toFixed(0)}px) rotate(-14deg) scale(${((k + 1) / 2).toFixed(2)})`, offset: .5 }, { transform: "none" }], { duration: 250, easing: "ease-in-out" });
+      setTimeout(() => { actor.querySelector("img").src = FACES.laugh; }, 90);
+    }, 880);
+  }
+  function playShower(el, mine, END, AIM, quick, done) {
     setTimeout(() => {                       // Chaz takes aim at the glass: you
       if (quick || !el.isConnected) return;
       const chaz = el.querySelector(".go-chaz");              // layout position: unaffected by his pop-in animation
@@ -1599,11 +1698,14 @@
       }, 240 + i * 100);
     }, AIM);
     setTimeout(() => el.isConnected && document.body.classList.add("covered"), 120);
+    setTimeout(() => {                       // build the TRY AGAIN wreck behind the screen, already landed, so the fade just reveals it
+      if (mine !== tok) return;
+      endSession();
+      setFeedback("");                       // his Game Over bubble would sit on top of the buttons
+      $("overlay").getAnimations({ subtree: true }).forEach(a => { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish(); });
+    }, 140);
     setTimeout(() => { document.body.classList.remove("covered"); el.classList.add("out"); }, END - 140);
-    setTimeout(() => {                       // always clear the screen, even if the run was reset underneath it
-      el.remove(); document.body.classList.remove("gameover", "covered");
-      if (mine === tok) endSession();
-    }, END);
+    setTimeout(done, END);                   // always clear the screen, even if the run was reset underneath it
   }
 
   // Chaz's parting gift: a cartoon piss prank all over your screen (streams from above, splats, drips, a rising puddle)
@@ -1757,6 +1859,7 @@
   window.addEventListener("blur", closeMenu);
 
   function onKey(e) {
+    if (document.body.classList.contains("gameover")) return e.preventDefault();   // frantic mashing mustn't skip the wreck behind it
     if (dd) { e.preventDefault(); e.stopPropagation(); return menuKey(e); }
     if (e.target?.matches?.("select") && ["Enter", " ", "ArrowDown", "ArrowUp", "F4"].includes(e.key)) {
       e.preventDefault(); e.stopPropagation(); return openMenu(e.target);
@@ -1903,8 +2006,7 @@
         <div><b>${S.score}</b><span>score</span></div>
         <div><b>${S.best}</b><span>best combo</span></div>
         <div><b>${S.right}/${S.total}</b><span>correct</span></div>
-      </div>
-      ${weakest()}` : "";
+      </div>` : "";
     const why = S.selfDestructed
       ? `<p class="note hz-why">${S.punchedOut ? "you punched coach chaz · locker trashed" : "10 strikes · locker trashed"}</p>` : "";
     const newRec = [S.newHiScore && `score ${S.score}`, S.newHiCombo && `combo ${S.best}`].filter(Boolean);
@@ -1933,15 +2035,6 @@
       if (gloat) { $("ov-cheese").textContent = rnd(gloat); $("ov-cheese").hidden = false; }
     }
     newSession();
-  }
-
-  function weakest() {
-    const ids = Object.entries(S.misses).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
-    if (!ids.length) return "";
-    return `<div class="weak"><div class="note">The ones Chaz owned you on:</div>${ids.map(id => {
-      const s = ALL.find(x => x.id === id);
-      return s ? `<div class="weak-row"><span>${s.action}</span><span>${altsHTML(s.alts)}</span></div>` : "";
-    }).join("")}</div>`;
   }
 
   const CHEESE_LINES = [
@@ -1992,9 +2085,10 @@
     if (!S.running || S.selfDestructed || quitting) return;
     if (!scene || reduceMotion) return readyScreen();
     quitting = true; locked = true; tok++;                    // freeze the round: no more input, no pending timers
-    // 0–0.9s: the game locker explodes into keycaps (three blasts, flash + shockwave)
+    // 0–0.9s: the game locker explodes into keycaps (three blasts), each one blowing holes through your screen
     // 0.9s: the locker gets flipped off the wall + RAGE QUIT! slams on
-    // 1.5s: reset to the start screen
+    // 1.3s: the whole screen shatters, the start screen already waiting behind it
+    // 1.75s: done
     const card = $("card"), r = card.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const layer = document.createElement("div");
@@ -2003,6 +2097,8 @@
     document.body.classList.add("ragequitting");
     const CAPS = ["⌘", "⇧", "ESC", "Q", "⌥", "⌃", "F4", "!", "?", "@#$", "TAB", "⌫", "↵", "Z", "X", "C", "V", "SPACE", "F12", "%&!"];
     const reach = Math.hypot(innerWidth, innerHeight) * .7;
+    const screen = screenBreaker(layer), small = Math.min(innerWidth, innerHeight);
+    const breakAt = (fx, fy, size) => screen.punch(innerWidth * fx + rand(-24, 24), innerHeight * fy + rand(-24, 24), small * size);
     const blast = (n, power) => {
       const sw = document.createElement("i"); sw.className = "rq-shock";
       sw.style.left = cx + "px"; sw.style.top = cy + "px";
@@ -2024,21 +2120,28 @@
     };
     setFeedback("QUITTER! HAHAHA.", "bad", "laugh");
     const flash = document.createElement("i"); flash.className = "rq-flash"; layer.appendChild(flash);
-    blast(28, 1);
-    setTimeout(() => blast(22, 1.15), 210);
-    setTimeout(() => blast(30, 1.3), 420);
+    blast(28, 1); breakAt(.24, .34, .1); splatSnd(0, .06);
+    setTimeout(() => { blast(22, 1.15); breakAt(.8, .6, .13); splatSnd(0, .06); }, 210);
+    setTimeout(() => { blast(30, 1.3); breakAt(.72, .2, .12); breakAt(.2, .76, .14); splatSnd(0, .07); }, 420);
     // flip the locker off the wall and stamp it
     setTimeout(() => {
       card.classList.add("rq-flip");
       const st = document.createElement("div"); st.className = "rq-stamp"; st.textContent = "RAGE QUIT!";
       layer.appendChild(st);
+      breakAt(.5, .88, .15); breakAt(.5, .12, .11);
       thump(); thump(.08); sndLaugh(.1);
     }, 900);
-    // reset
+    // the screen gives way: reset behind the shards
     setTimeout(() => {
       readyScreen();
-      requestAnimationFrame(() => { card.classList.remove("rq-flip"); layer.remove(); document.body.classList.remove("ragequitting"); quitting = false; });
-    }, 1500);
+      card.classList.remove("rq-flip");
+      document.body.classList.remove("ragequitting");
+      layer.querySelectorAll(".rq-key, .rq-shock, .rq-flash").forEach(n => n.remove());
+      layer.querySelector(".rq-stamp")?.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(60vh) rotate(24deg)", opacity: 0 }], { duration: 400, easing: "cubic-bezier(.5, 0, .9, .5)", fill: "forwards" });
+      screen.shatter();
+      batSnd(0); whooshSnd(.02, .25, .09);
+    }, 1300);
+    setTimeout(() => { layer.remove(); quitting = false; }, 1750);
   }
 
 

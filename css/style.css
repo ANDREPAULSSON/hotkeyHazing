@@ -5631,19 +5631,21 @@ body.in-game header .brand, body.in-game #view-play .hud, body.in-game #view-pla
 #dd.paper .dd-opt.cur::before { color: #fff; }
 
 /* =====================================================================
-   10/10 STRIKES: 1.5s in a wrecked, bloody shower. GAME OVER is sprayed
+   10/10 STRIKES: Chaz bats through the screen (1s) into a wrecked, bloody shower (1.5s). GAME OVER is sprayed
    on the tiles (same wall as the start screen) and Chaz hoses down the screen.
    ===================================================================== */
-#gameover { position: fixed; inset: 0; z-index: 95; overflow: hidden; background: #eef1f4; animation: go-fade .1s ease-out; }
+#gameover { position: fixed; inset: 0; z-index: 95; overflow: hidden; cursor: not-allowed; }
+#gameover.revealed { background: #eef1f4; }
+.go-room { position: absolute; inset: 0; clip-path: path("M0 0Z"); }                    /* hidden until the bat opens it */
+#gameover.revealed .go-room { clip-path: none !important; }
 #gameover.out { animation: go-out .14s ease-in forwards; }
-@keyframes go-fade { from { opacity: 0; } }
 @keyframes go-out { to { opacity: 0; } }
 #gameover .go-wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }   /* still wall and moving bits are separate layers */
 body.covered > :not(#gameover) { visibility: hidden !important; }
 body.covered > :not(#gameover) * { visibility: hidden !important; animation-play-state: paused !important; }
 #gameover .go-water { stroke-dasharray: 10 8; animation: go-water .2s linear infinite; }
 @keyframes go-water { to { stroke-dashoffset: 36; } }
-#gameover::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(ellipse at 50% 38%, transparent 52%, rgba(11, 20, 36, .34)); }
+#gameover.revealed::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(ellipse at 50% 38%, transparent 52%, rgba(11, 20, 36, .34)); }
 .go-spray {
   position: absolute; left: 50%; top: 9vh; translate: -50% 0; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; width: 96vw; rotate: -4deg;
   font: 400 clamp(74px, 15vw, 210px)/.95 'Rubik Spray Paint', var(--comic); color: #b20d18; text-align: center;
@@ -5656,8 +5658,23 @@ body.covered > :not(#gameover) * { visibility: hidden !important; animation-play
 .go-spray span::before, .go-spray span::after { content: ""; position: absolute; top: 76%; left: 21%; width: .045em; height: 0; border-radius: 0 0 .05em .05em; background: #b20d18; animation: go-run-paint .9s cubic-bezier(.3, .6, .5, 1) .38s forwards; }
 .go-spray span::after { left: 73%; width: .03em; animation-delay: .5s; }
 @keyframes go-run-paint { to { height: .52em; } }
-#gameover .go-chaz { position: absolute; z-index: 4; left: max(-1vw, calc(50% - 520px)); bottom: 3vh; height: min(50vh, 440px, 66vw); width: auto; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .55)); will-change: transform; animation: go-pop .22s cubic-bezier(.2, 1.6, .4, 1) .04s both, go-giggle .2s steps(2) .3s infinite; }
-@keyframes go-pop { from { translate: 0 60%; opacity: 0; } }
+#gameover .go-chaz { position: absolute; z-index: 4; left: max(-1vw, calc(50% - 520px)); bottom: 3vh; height: min(50vh, 440px, 66vw); aspect-ratio: 80 / 112; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .55)); will-change: transform; }
+.go-chaz img { display: block; width: 100%; height: 100%; }
+#gameover.revealed .go-chaz img { animation: go-giggle .2s steps(2) .3s infinite; }
+.go-bat { position: absolute; left: 72%; top: 16%; width: 18%; height: 70%; transform-origin: 50% 96%; transform: rotate(-40deg); pointer-events: none; }
+.go-bat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* the beating: broken rims round each hole, the shout, then the shards */
+.go-holes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+#ragequit .go-holes .edge { fill: #070a13; filter: drop-shadow(0 0 14px rgba(255, 45, 85, .85)); }   /* nothing behind your screen but the dark */
+#ragequit .go-shard { z-index: 5; }
+.go-holes path { fill: none; stroke-linejoin: miter; }
+.go-holes .edge { stroke: #0b1424; stroke-width: 11; }
+.go-holes .glint { stroke: #fff; stroke-width: 3.5; }
+.go-holes .rays { stroke: #0b1424; stroke-width: 4; stroke-linecap: round; }
+body.gameover #roam { opacity: 0; }                                  /* there's only one Chaz */
+#gameover .pow { z-index: 6; }
+.go-shout { position: absolute; left: 0; right: 0; top: 3%; text-align: center; z-index: 7; white-space: nowrap; font: 400 clamp(28px, 8.4vw, 72px)/1 var(--comic); letter-spacing: .03em; color: #fff; -webkit-text-stroke: 3px #000; text-shadow: 6px 6px 0 var(--varsity, #d7263d); animation: go-shake .1s steps(2) infinite; }
+.go-shard { position: absolute; z-index: 6; background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(190, 220, 240, .8) 40%, rgba(120, 30, 45, .9)); filter: drop-shadow(0 0 0 #0b1424) drop-shadow(3px 4px 0 rgba(11, 20, 36, .6)); pointer-events: none; }
 @keyframes go-giggle { 50% { rotate: -2.5deg; } }
 /* the stream: fat ink outline, flat yellow, two poses flipping like a hand-drawn cartoon */
 .go-pee { position: absolute; width: 1px; height: 1px; z-index: 5; overflow: visible; pointer-events: none; }
@@ -5688,9 +5705,11 @@ body.covered > :not(#gameover) * { visibility: hidden !important; animation-play
 .go-pee.stop .shine, .go-pee.stop .burst, .go-pee.stop .fly, .go-pee.stop text { display: none; }
 @media (prefers-reduced-motion: reduce) { .go-pee * { animation: none !important; } .go-pee .ink, .go-pee .juice { stroke-dashoffset: 0; } .go-pee .pose.b, .go-pee .fly, .go-pee .burst, .go-pee text { display: none; } }
 /* the rookie flinches and gets soaked the moment the stream lands */
-.go-victim { transform-box: fill-box; transform-origin: 50% 80%; animation: go-flinch .14s steps(2) .48s infinite; }
+.go-victim { transform-box: fill-box; transform-origin: 50% 80%; }
+#gameover.revealed .go-victim { animation: go-flinch .14s steps(2) .48s infinite; }
 @keyframes go-flinch { 50% { translate: 0 4px; rotate: 2.5deg; } }
-.go-soak { opacity: 0; animation: go-soak .25s ease-out .48s forwards; }
+.go-soak { opacity: 0; }
+#gameover.revealed .go-soak { animation: go-soak .25s ease-out .48s forwards; }
 @keyframes go-soak { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
 /* what lands on the glass: your side of the screen */
 .go-wet { position: absolute; z-index: 6; width: var(--s); height: var(--s); translate: -50% -50%; animation: go-wet .22s cubic-bezier(.2, 2, .4, 1) both; }
@@ -5708,7 +5727,8 @@ body.covered > :not(#gameover) * { visibility: hidden !important; animation-play
 .go-flies > g { animation: go-buzz .16s steps(2) infinite alternate; }
 .go-flies > g + g { animation-delay: -.08s; }
 @keyframes go-buzz { to { translate: 8px -7px; } }
-.go-puddle { transform-box: fill-box; transform-origin: center; scale: 0; animation: go-spread .8s ease-out .5s forwards; }
+.go-puddle { transform-box: fill-box; transform-origin: center; scale: 0; }
+#gameover.revealed .go-puddle { animation: go-spread .8s ease-out .5s forwards; }
 @keyframes go-spread { to { scale: 1.15; } }
 @media (prefers-reduced-motion: reduce) { #gameover, #gameover * , .go-spray span::before, .go-spray span::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
 
