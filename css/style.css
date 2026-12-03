@@ -652,13 +652,13 @@ header::after { display: none; }
   padding: 8px 36px 8px 16px; box-shadow: 0 0 10px rgba(45, 226, 230, .35), inset 0 0 8px rgba(45, 226, 230, .12);
   transition: box-shadow .15s, background .15s;
 }
-.pick select:hover { box-shadow: 0 0 18px rgba(45, 226, 230, .6), inset 0 0 10px rgba(45, 226, 230, .2); background: rgba(26, 16, 48, .95); }
+.pick:hover > select { box-shadow: 0 0 18px rgba(45, 226, 230, .6), inset 0 0 10px rgba(45, 226, 230, .2); background: rgba(26, 16, 48, .95); }
 .pick select:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .pick select option { background: var(--cab); color: var(--text); }
 /* the category picker on the start screen is pink so it pops on the green screen */
 .ov-cat .pick::after { border-color: var(--pink); filter: drop-shadow(0 0 3px var(--pink)); }
 .ov-cat .pick select { color: var(--pink); border-color: var(--pink); box-shadow: 0 0 12px rgba(255, 60, 172, .4), inset 0 0 8px rgba(255, 60, 172, .12); }
-.ov-cat .pick select:hover { box-shadow: 0 0 20px rgba(255, 60, 172, .65), inset 0 0 10px rgba(255, 60, 172, .2); }
+.ov-cat .pick:hover > select { box-shadow: 0 0 20px rgba(255, 60, 172, .65), inset 0 0 10px rgba(255, 60, 172, .2); }
 .ov-cat { color: #cfc9dd; }
 
 /* ============ Sound button: obvious on / off ============ */
@@ -678,7 +678,7 @@ header::after { display: none; }
 /* practice picker in pink, keymap stays cyan */
 .field.cat .pick::after { border-color: var(--pink); filter: drop-shadow(0 0 3px var(--pink)); }
 .field.cat .pick select { color: var(--pink); border-color: var(--pink); box-shadow: 0 0 12px rgba(255, 60, 172, .4), inset 0 0 8px rgba(255, 60, 172, .12); }
-.field.cat .pick select:hover { box-shadow: 0 0 20px rgba(255, 60, 172, .65), inset 0 0 10px rgba(255, 60, 172, .2); }
+.field.cat .pick:hover > select { box-shadow: 0 0 20px rgba(255, 60, 172, .65), inset 0 0 10px rgba(255, 60, 172, .2); }
 .overlay.is-end .setup { margin: 4px 0 12px; }
 
 /* cheat sheet: which keymap you're looking at */
@@ -1992,7 +1992,7 @@ body:not([data-tier="0"]) .stat.combo .val, .hud .stat .val { text-shadow: none 
 .field.km .field-lbl { color: #cfe3ff !important; }
 .field.cat .field-lbl { color: #fff !important; }
 .pick select, .field.cat .pick select, .ov-cat .pick select { color: var(--ink) !important; border-color: var(--outline) !important; box-shadow: 3px 3px 0 var(--outline) !important; }
-.pick select:hover, .field.cat .pick select:hover, .ov-cat .pick select:hover { background-color: #f1f6fc !important; box-shadow: 4px 4px 0 var(--outline) !important; }
+.pick:hover > select, .field.cat .pick:hover > select, .ov-cat .pick:hover > select { background-color: #f1f6fc !important; box-shadow: 4px 4px 0 var(--outline) !important; }
 .pick::after, .field.cat .pick::after, .ov-cat .pick::after { filter: none !important; border-color: var(--varsity) !important; }
 .pop { text-shadow: 2px 2px 0 var(--outline) !important; color: #fff; }
 .pop.big { text-shadow: 3px 3px 0 var(--varsity), 5px 5px 0 var(--outline) !important; }
@@ -3241,7 +3241,7 @@ header { padding-bottom: 14px; }
   background-color: var(--varsity) !important; border: 2px solid var(--outline) !important; border-radius: 999px !important;
   box-shadow: 2px 3px 0 rgba(11, 20, 36, .35) !important; appearance: none; -webkit-appearance: none; cursor: pointer;
 }
-#view-study .board-cat select:hover { filter: brightness(1.08); }
+#view-study .board-cat .pick:hover > select { filter: brightness(1.08); }
 #view-study .board-cat select:focus-visible { outline: 2px solid var(--locker); outline-offset: 2px; }
 #view-study .board-cat .pick::after { border-color: #fff !important; right: 12px; filter: none !important; }
 #view-study .board-cat select option { color: var(--ink); background: #fff; }
@@ -5104,7 +5104,7 @@ body.ragequitting #view-play .strike-plate { visibility: hidden !important; }
 }
 #view-play .overlay:not(.is-end) .overlay-box .setup .pick::after { right: 14px !important; scale: 1.25; }
 #view-play .overlay:not(.is-end) .overlay-box .setup .field-lbl { font-size: 12px !important; padding: 4px 9px 3px !important; left: 10px; }
-#view-play .overlay:not(.is-end) .overlay-box .setup select:hover { filter: brightness(1.12); }
+#view-play .overlay:not(.is-end) .overlay-box .setup .pick:hover > select { filter: brightness(1.12); }
 @media (max-width: 640px) {
   #view-play .overlay:not(.is-end) .overlay-box .setup select { height: 38px !important; font-size: 14px !important; }
   #view-play .overlay:not(.is-end) #ov-body .note { font-size: 22px !important; }
@@ -5215,7 +5215,7 @@ html body nav.views .tab .tab-nudge { transform: none !important; }
   text-shadow: 0 0 2px #fff, 0 0 7px var(--tube), 0 0 14px rgba(var(--tube-rgb), .7);
   box-shadow: 0 0 0 2px #000, 0 0 8px rgba(var(--tube-rgb), .85), 0 0 20px 2px rgba(var(--tube-rgb), .35), inset 0 0 10px rgba(var(--tube-rgb), .45), 0 5px 0 2px #0b0408 !important;
 }
-#view-play .overlay:not(.is-end) .overlay-box .setup select:hover,
+#view-play .overlay:not(.is-end) .overlay-box .setup .pick:hover > select,
 #view-play .overlay:not(.is-end) .overlay-box .setup select:focus-visible {
   filter: brightness(1.15);
   box-shadow: 0 0 0 2px #000, 0 0 12px rgba(var(--tube-rgb), 1), 0 0 30px 5px rgba(var(--tube-rgb), .5), inset 0 0 14px rgba(var(--tube-rgb), .6), 0 5px 0 2px #0b0408 !important;
@@ -5265,7 +5265,7 @@ html body nav.views .tab .tab-nudge { transform: none !important; }
   height: 38px !important; font-size: 14px !important; padding: 4px 30px 0 13px !important; border-width: 1.5px !important;
   box-shadow: 0 0 0 2px #000, 0 0 5px rgba(var(--tube-rgb), .55), inset 0 0 6px rgba(var(--tube-rgb), .3), 0 3px 0 2px #0b0408 !important;
 }
-#view-play .overlay:not(.is-end) .overlay-box .setup select:hover,
+#view-play .overlay:not(.is-end) .overlay-box .setup .pick:hover > select,
 #view-play .overlay:not(.is-end) .overlay-box .setup select:focus-visible {
   box-shadow: 0 0 0 2px #000, 0 0 9px rgba(var(--tube-rgb), .85), inset 0 0 9px rgba(var(--tube-rgb), .45), 0 3px 0 2px #0b0408 !important;
 }
@@ -5318,12 +5318,12 @@ html body nav.views .tab .tab-nudge { transform: none !important; }
 #view-play .overlay:not(.is-end) .overlay-box .setup .field.km select { animation-delay: -2.1s; }
 #view-play .overlay:not(.is-end) .overlay-box .setup .field.cat select { animation-delay: -4.3s; }
 @keyframes picker-buzz { 0%, 100% { filter: none; } 80% { filter: brightness(.6); } 81% { filter: none; } 83% { filter: brightness(.75); } 84% { filter: none; } }
-#view-play .overlay:not(.is-end) .overlay-box .setup select:hover,
+#view-play .overlay:not(.is-end) .overlay-box .setup .pick:hover > select,
 #view-play .overlay:not(.is-end) .overlay-box .setup select:focus-visible {
   animation: none; transform: translateY(-2px) scale(1.06); filter: brightness(1.2) !important;
   box-shadow: 0 0 0 2px #000, 0 0 12px 1px rgba(var(--tube-rgb), 1), 0 0 26px 5px rgba(var(--tube-rgb), .5), inset 0 0 12px rgba(var(--tube-rgb), .6), 0 5px 0 2px #0b0408 !important;
 }
-#view-play .overlay:not(.is-end) .overlay-box .setup select:active {
+#view-play .overlay:not(.is-end) .overlay-box .setup .pick:active > select {
   animation: none; transform: translateY(3px) scale(1.02);
   box-shadow: 0 0 0 2px #000, 0 0 8px rgba(var(--tube-rgb), .9), inset 0 0 12px rgba(var(--tube-rgb), .6), 0 0 0 2px #0b0408 !important;
 }
@@ -5711,3 +5711,7 @@ body.covered > :not(#gameover) * { visibility: hidden !important; animation-play
 .go-puddle { transform-box: fill-box; transform-origin: center; scale: 0; animation: go-spread .8s ease-out .5s forwards; }
 @keyframes go-spread { to { scale: 1.15; } }
 @media (prefers-reduced-motion: reduce) { #gameover, #gameover * , .go-spray span::before, .go-spray span::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+
+/* only our own dropdowns: the <select> never receives the pointer, its wrapper does */
+.pick select { pointer-events: none; }
+.pick { cursor: pointer; }

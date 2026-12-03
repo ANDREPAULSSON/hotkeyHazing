@@ -1689,7 +1689,6 @@
 
   // ---------- dropdowns: the open list is ours (styled), the <select> underneath still holds the value ----------
   let dd = null;                                                // { sel, box, items, cur }
-  const touchOnly = window.matchMedia && matchMedia("(pointer: coarse)").matches;   // phones keep their native picker
   function closeMenu() { if (dd) { dd.box.remove(); dd = null; } }
   function openMenu(sel) {
     closeMenu();
@@ -1741,21 +1740,25 @@
     else if ((e.key === "Enter" || e.key === " ") && dd.items[dd.cur]) choose(dd.cur);
     else if (e.key === "Escape" || e.key === "Tab") closeMenu();
   }
+  // The native list must never open. The <select> ignores the pointer (CSS), so presses land on its .pick
+  // wrapper or <label>; cancelling the label's click stops the browser forwarding it to the select.
+  const pickAt = t => t.closest?.("select") || t.closest?.(".pick, label")?.querySelector("select") || null;
   document.addEventListener("mousedown", e => {
     if (dd && dd.box.contains(e.target)) return;
-    const sel = e.target.closest?.("select"), same = dd && dd.sel === sel;
+    const sel = pickAt(e.target), same = dd && dd.sel === sel;
     closeMenu();
-    if (!sel || touchOnly || e.button !== 0) return;
+    if (!sel) return;
     e.preventDefault();                                        // no native popup, no stuck focus ring
-    if (!same) openMenu(sel);
+    if (e.button === 0 && !same) openMenu(sel);
   }, true);
+  document.addEventListener("click", e => { if (pickAt(e.target)) e.preventDefault(); }, true);
   window.addEventListener("scroll", e => { if (dd && !dd.box.contains(e.target)) closeMenu(); }, true);
   window.addEventListener("resize", closeMenu);
   window.addEventListener("blur", closeMenu);
 
   function onKey(e) {
     if (dd) { e.preventDefault(); e.stopPropagation(); return menuKey(e); }
-    if (!touchOnly && e.target?.matches?.("select") && ["Enter", " ", "ArrowDown", "ArrowUp"].includes(e.key)) {
+    if (e.target?.matches?.("select") && ["Enter", " ", "ArrowDown", "ArrowUp", "F4"].includes(e.key)) {
       e.preventDefault(); e.stopPropagation(); return openMenu(e.target);
     }
     if (boardOpen()) {                                           // scoreboard popover: Esc shuts it, nothing reaches the game
