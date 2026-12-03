@@ -451,6 +451,11 @@
     punch: "assets/chaz/chaz-punch.svg",    // haymaker: one fist thrown forward
     poundUp: "assets/chaz/chaz-pound-up.svg", poundDown: "assets/chaz/chaz-pound-down.svg",   // ground pound
   };
+  // fetch + decode every face while idle, so a swap mid-game never waits on the network (kept referenced so they stay cached)
+  const faceCache = [];
+  (window.requestIdleCallback || (f => setTimeout(f, 800)))(() => [...Object.values(FACES), "assets/chaz/chaz-ragecry.svg"].forEach(src => {
+    const img = new Image(); img.src = src; img.decode?.().catch(() => {}); faceCache.push(img);
+  }));
   const TIERS = ["", "WARMED UP", "CLICKY", "TURBO", "OVERCLOCKED"];
   const HYPE = ["CUTE.", "OKAY, OKAY.", "SHOW-OFF.", "FINE. NICE.", "WHO TAUGHT YOU?", "ALMOST ME."];
 
@@ -815,6 +820,14 @@
     if (W.v < 5) W.antic = .18;                                // crouch before setting off
   }
 
+  // per-frame writes: skip the ones that wouldn't change anything (each write makes the browser restyle)
+  // (compare with what we last wrote: reading style back gives a re-formatted string, e.g. "24.0px" -> "24px")
+  const wrote = new WeakMap();
+  const setStyle = (el, prop, v) => {
+    const w = wrote.get(el) || wrote.set(el, {}).get(el);
+    if (w[prop] !== v || !el.style[prop]) el.style[prop] = w[prop] = v;       // empty = someone else cleared it
+  };
+  const setData = (el, key, v) => { if (el.dataset[key] !== String(v)) el.dataset[key] = v; };
   function patrolFrame(now) {
     requestAnimationFrame(patrolFrame);
     const c = $("chad"), body = $("chaz-body"), bub = c.querySelector(".bubble");
@@ -830,7 +843,7 @@
     if (W.wasHover) {
       W.wasHover = false; W.goal = null; W.wait = .4; W.hang = null; c.classList.remove("hanging");
       if (W.x !== null) W.u = Math.min(1, Math.max(0, (W.x - box.r.left) / (box.r.right - box.r.left)));
-      c.dataset.rage = 0;
+      setData(c, "rage", 0);
     }
     if (W.lastHalf !== W.size / 2) { W.lastHalf = W.size / 2; c.style.setProperty("--half", (W.size / 2).toFixed(0) + "px"); }
     const L = edgePoint(box, 0, o).L || 1;
@@ -882,19 +895,19 @@
     let squash = 1 - .07 * Math.abs(Math.cos(W.phase)) * amt + (1 - amt) * .025 * Math.sin(now / 380);   // huffing when idle
     if (W.antic > 0) squash -= .12 * Math.sin(Math.PI * (1 - W.antic / .18));                          // crouch
     if (W.settle > 0) squash += .08 * Math.sin((.45 - W.settle) * 22) * (W.settle / .45);                // wobble to a stop
-    c.style.transform = `translate(${W.x.toFixed(1)}px, ${W.y.toFixed(1)}px)`;
-    body.style.transform = `translate(-50%, -50%) rotate(${W.ang.toFixed(1)}deg) translateY(${(-bob).toFixed(1)}px)` +
-      ` translateY(${o}px) rotate(${tilt.toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${squash.toFixed(3)}) translateY(${-o}px)`;
+    setStyle(c, "transform", `translate(${W.x.toFixed(1)}px, ${W.y.toFixed(1)}px)`);
+    setStyle(body, "transform", `translate(-50%, -50%) rotate(${W.ang.toFixed(1)}deg) translateY(${(-bob).toFixed(1)}px)` +
+      ` translateY(${o}px) rotate(${tilt.toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${squash.toFixed(3)}) translateY(${-o}px)`);
 
     // --- speech bubble: outside the box, on whichever side he's on, kept on screen ---
     const side = W.hang ? (W.hang.side < 0 ? "left" : "right") : ["top", "right", "bottom", "left"][Math.round(((W.ang % 360) + 360) % 360 / 90) % 4];
-    c.dataset.side = side;
+    setData(c, "side", side);
     if (talking || bub.style.left === "") {
       const bw = bub.offsetWidth, bh = bub.offsetHeight, gap = o + 14;
       let bx = side === "right" ? W.x + gap : side === "left" ? W.x - gap - bw : W.x - bw / 2;
       let by = side === "top" ? W.y - gap - bh : side === "bottom" ? W.y + gap : W.y - bh / 2;
       bx = Math.max(8, Math.min(innerWidth - bw - 8, bx)); by = Math.max(8, Math.min(innerHeight - bh - 8, by));
-      bub.style.left = (bx - W.x).toFixed(0) + "px"; bub.style.top = (by - W.y).toFixed(0) + "px";
+      setStyle(bub, "left", (bx - W.x).toFixed(0) + "px"); setStyle(bub, "top", (by - W.y).toFixed(0) + "px");
       aimTail($("chad"), bub, bx, by, bw, bh);
     }
   }
@@ -952,9 +965,9 @@
     const face = W.warp ? W.warp.dir : W.spot === "left" ? 1 : W.spot === "right" ? -1 : (W.x < r.left + r.width / 2 ? 1 : -1);
     W.flip += (face - W.flip) * Math.min(1, dt * 10);         // always faces the box
     const tilt = Math.sin(now / 900) * 3 + (lvl ? 6 : 0), squash = 1 + .025 * Math.sin(now / 380);
-    c.style.transform = `translate(${(W.x + shake).toFixed(1)}px, ${(W.y + shake * .5).toFixed(1)}px)`;
-    body.style.transform = `translate(-50%, -50%) rotate(${(tilt + spin).toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${squash.toFixed(3)})`;
-    c.dataset.side = "top"; c.dataset.rage = lvl;
+    setStyle(c, "transform", `translate(${(W.x + shake).toFixed(1)}px, ${(W.y + shake * .5).toFixed(1)}px)`);
+    setStyle(body, "transform", `translate(-50%, -50%) rotate(${(tilt + spin).toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${squash.toFixed(3)})`);
+    setData(c, "side", "top"); setData(c, "rage", lvl);
     if (W.lastHalf !== halfH) { W.lastHalf = halfH; c.style.setProperty("--half", halfH.toFixed(0) + "px"); }
 
     // calm: a workout move every few seconds. danger: smack the box, faster and harder each strike
@@ -971,7 +984,7 @@
       const bw = bub.offsetWidth, bh = bub.offsetHeight;
       let bx = W.x - bw / 2, by = W.y - halfH - 12 - bh;
       bx = Math.max(8, Math.min(innerWidth - bw - 8, bx)); by = Math.max(8, Math.min(innerHeight - bh - 8, by));
-      bub.style.left = (bx - W.x).toFixed(0) + "px"; bub.style.top = (by - W.y).toFixed(0) + "px";
+      setStyle(bub, "left", (bx - W.x).toFixed(0) + "px"); setStyle(bub, "top", (by - W.y).toFixed(0) + "px");
       aimTail($("chad"), bub, bx, by, bw, bh);
     }
   }
@@ -996,15 +1009,15 @@
     W.x += (tx - W.x) * k; W.y += (ty - W.y) * k;
     W.flip += ((W.peekSide > 0 ? -1 : 1) - W.flip) * Math.min(1, dt * 10);   // facing into the page
     const lean = (W.peekSide > 0 ? -1 : 1) * (16 + Math.sin(now / 700) * 4) + (talking ? Math.sin(now / 60) * 3 : 0);
-    c.style.transform = `translate(${W.x.toFixed(1)}px, ${W.y.toFixed(1)}px)`;
-    body.style.transform = `translate(-50%, -50%) rotate(${lean.toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${(1 + .025 * Math.sin(now / 380)).toFixed(3)})`;
-    c.dataset.rage = 0;
+    setStyle(c, "transform", `translate(${W.x.toFixed(1)}px, ${W.y.toFixed(1)}px)`);
+    setStyle(body, "transform", `translate(-50%, -50%) rotate(${lean.toFixed(1)}deg) scale(${W.flip.toFixed(3)}, ${(1 + .025 * Math.sin(now / 380)).toFixed(3)})`);
+    setData(c, "rage", 0);
     // bubble opens toward the page, tail aimed at him
     if (talking || bub.style.left === "") {
       const bw = bub.offsetWidth, bh = bub.offsetHeight;
       let bx = W.peekSide > 0 ? W.x - halfW - 14 - bw : W.x + halfW + 14, by = W.y - halfH - 6;
       bx = Math.max(8, Math.min(innerWidth - bw - 8, bx)); by = Math.max(8, Math.min(innerHeight - bh - 8, by));
-      bub.style.left = (bx - W.x).toFixed(0) + "px"; bub.style.top = (by - W.y).toFixed(0) + "px";
+      setStyle(bub, "left", (bx - W.x).toFixed(0) + "px"); setStyle(bub, "top", (by - W.y).toFixed(0) + "px");
       aimTail(c, bub, bx, by, bw, bh);
     }
   }
@@ -1412,6 +1425,7 @@
     el.animate(f.move, { duration: f.ms * .7, easing: "ease-out" });
   }
 
+  const NEXT_MS = 260, NEXT_AFTER_MISS_MS = 420;          // keys are ignored during this beat, so keep it short
   function hit() {
     locked = true;
     hitFlash("good");
@@ -1430,7 +1444,7 @@
     if (isMilestone(S.combo)) { hudFloat(cs, `${S.combo}× ${rnd(HYPE)}`, "hype"); sndMilestone(S.combo); }
     else sndHit(S.combo);
     renderHUD();
-    later(next, 420);
+    later(next, NEXT_MS);
   }
 
   // 10 wrong inputs in a session: Chaz laughs you out of it.
@@ -1725,7 +1739,7 @@
       locked = true;
       $("card").classList.remove("wrong"); $("card").classList.add("correct");
       setFeedback(jab(AFTER_MISS), "brag", "smug");
-      later(next, 700);
+      later(next, NEXT_AFTER_MISS_MS);
     } else {
       showPressed("wrong", typed);
       const again = missed;
