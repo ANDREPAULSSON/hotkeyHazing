@@ -4810,12 +4810,18 @@ body[data-danger] #view-play .strike-tape .strike-n.strike-pop { animation: stri
 }
 @media (prefers-reduced-motion: reduce) { #view-play .strike-tape .strike-n.strike-pop { animation: none !important; } }
 
-/* Skip: how many are left, on a dim little plate (like Rage quit's Esc) */
-#view-play #std-buttons #btn-skip .skip-left {
-  display: inline-block; margin-left: 7px; padding: 2px 5px 1px; border-radius: 3px; vertical-align: 1px;
-  font: 700 10px/1 var(--mono); color: #f3e3a0; text-shadow: none;
-  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 211, 25, .5);
+/* Skip: its key (Tab) sits on a plate like Rage quit's Esc. Skips left = three little lamps on the top edge of the sign */
+#view-play #std-buttons #btn-skip kbd {
+  margin-left: 8px; padding: 2px 5px 1px; border-radius: 3px; vertical-align: 1px;
+  font: 700 10px/1 var(--mono) !important; color: #f3e3a0 !important; text-shadow: none !important;
+  background: rgba(255, 255, 255, .08) !important; border: 1px solid rgba(255, 211, 25, .5) !important; box-shadow: none !important;
 }
+#view-play #std-buttons #btn-skip .skip-pips { position: absolute; left: 50%; top: -6px; translate: -50% 0; display: flex; gap: 7px; pointer-events: none; }
+#view-play #std-buttons #btn-skip .skip-pips i {
+  width: 9px; height: 9px; border-radius: 50%; background: #fff6c2; border: 1px solid #0e0509;
+  box-shadow: 0 0 0 1px #0e0509, 0 0 7px 2px rgba(255, 211, 25, .95);
+}
+#view-play #std-buttons #btn-skip .skip-pips i.used { background: #3a301c; box-shadow: 0 0 0 1px #0e0509; }
 /* spent: the tube is dead. No glow, dim lettering, not clickable-looking */
 #view-play #std-buttons #btn-skip.spent {
   cursor: not-allowed; animation: none !important; filter: none !important;
@@ -4823,7 +4829,7 @@ body[data-danger] #view-play .strike-tape .strike-n.strike-pop { animation: stri
   box-shadow: 0 0 0 2px #0e0509, inset 0 0 6px rgba(0, 0, 0, .6), 0 5px 0 2px #0b0408, 0 9px 12px rgba(0, 0, 0, .45) !important;
   background: linear-gradient(180deg, #1a1712, #0f0d0a) !important;
 }
-#view-play #std-buttons #btn-skip.spent .skip-left { color: #8a3a3a; border-color: rgba(160, 40, 40, .5); }
+#view-play #std-buttons #btn-skip.spent kbd { color: #6f6346 !important; border-color: #4d4426 !important; }
 #view-play #std-buttons #btn-skip.spent:hover { transform: rotate(var(--tilt, -2deg)) !important; }
 /* clicked while spent: a quick "nope" rattle and a tiny sputter of the dead tube */
 #view-play #std-buttons #btn-skip.spent.denied { animation: skip-denied .4s ease-out !important; }
@@ -5563,3 +5569,14 @@ body.in-game #view-play .lb-list .m { display: none; }
 @media (max-width: 780px) { #view-play > .lb { align-self: auto; margin: 22px auto 0; } }
 /* during a run the board shrinks to the top 3 so Chaz and his bubble have room below it */
 body.in-game #view-play .lb-list li:nth-child(n+4) { display: none; }
+
+/* =====================================================================
+   MASH-PROOFING: nothing gets selected, dragged, tap-highlighted or hovered
+   by accident while clicking and pressing like a maniac.
+   ===================================================================== */
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+input[type=text], input[type=search], input:not([type]) { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }
+button { touch-action: manipulation; }                       /* rapid taps never zoom the page */
+/* mid-run the scenery is just scenery: no hover, no clicks */
+body.in-game header .brand, body.in-game #view-play .hud, body.in-game #view-play .lb, body.in-game #view-play .lb * { pointer-events: none !important; }

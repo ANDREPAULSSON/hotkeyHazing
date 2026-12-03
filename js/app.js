@@ -136,7 +136,9 @@
       .filter(a => keymap.keys[a.id])
       .map(a => {
         const alts = parseKeys(keymap.keys[a.id]);
-        return { ...a, alts, reserved: alts.every(c => RESERVED.has(c[0])) };
+        // playAlts: the ways to enter it that can't close / move / switch a window (or rage quit via Esc)
+        const playAlts = alts.filter(chord => !chord.some(c => RESERVED.has(c) || c.endsWith("escape")));
+        return { ...a, alts, playAlts, reserved: !playAlts.length };
       });
     cats = [...new Set(ALL.map(s => s.cat))];
     renderCatOptions();
@@ -158,10 +160,11 @@
     const sel = $("cat-filter");
     const playable = ALL.filter(s => !s.reserved);
     const favs = getFavs(), favN = playable.filter(s => favs.has(s.id)).length;
+    const playCats = cats.filter(c => playable.some(s => s.cat === c));
     sel.innerHTML = `<option value="">All (${playable.length})</option>` +
       `<option value="__fav"${favN ? "" : " disabled"}>★ Favs (${favN})</option>` +
-      cats.map(c => `<option value="${c}">${c} (${playable.filter(s => s.cat === c).length})</option>`).join("");
-    sel.value = catPick === "fav" ? (favN ? "__fav" : "") : cats.includes(catPick) ? catPick : "";
+      playCats.map(c => `<option value="${c}">${c} (${playable.filter(s => s.cat === c).length})</option>`).join("");
+    sel.value = catPick === "fav" ? (favN ? "__fav" : "") : playCats.includes(catPick) ? catPick : "";
     renderSheetCats();
   }
   // cheat sheet's Category picker (filters the sheet)
@@ -680,7 +683,7 @@
 
   function next() {
     tok++;
-    current = pick(); lastId = current.id;
+    current = pick(); current = { ...current, alts: current.playAlts }; lastId = current.id;
     typed = []; missed = false; locked = false;
     $("card").classList.remove("correct", "wrong", "shake");
     $("q-cat").textContent = current.ctx ? `${current.cat} · ${current.ctx}` : current.cat;
@@ -1601,6 +1604,7 @@
     e.preventDefault(); e.stopPropagation();
     if (S.selfDestructed) return;
     if (combo === "escape") return tapOut();
+    if (combo === "tab") return e.repeat ? undefined : skipRound();     // holding Tab mustn't burn every skip
     if (locked) return;
 
     typed.push(combo);
@@ -1631,6 +1635,20 @@
     }
   }
   window.addEventListener("keydown", onKey, true);
+
+  // ---------- mash-proofing: frantic clicking / key mashing mustn't select, drag or focus anything by accident ----------
+  // a mouse press never moves focus onto a button (so no stuck rings, and Space / Enter can't re-fire it)
+  document.addEventListener("mousedown", e => {
+    if (!e.target.closest?.("button")) return;
+    e.preventDefault();
+    if (document.activeElement?.matches?.("input, select")) document.activeElement.blur();
+  }, true);
+  // Tab is the skip key, so on Play it never walks focus around (also right after a run ends mid-mash)
+  window.addEventListener("keydown", e => {
+    if (e.key === "Tab" && !$("view-play").classList.contains("hidden") && !e.target.matches?.("input, select")) e.preventDefault();
+  });
+  document.addEventListener("dragstart", e => { if (!e.target.matches?.("input")) e.preventDefault(); });
+  document.addEventListener("contextmenu", e => { if (document.body.classList.contains("in-game")) e.preventDefault(); });
 
   // ---------- session start / end ----------
   function startSession() {
@@ -1860,24 +1878,25 @@
   btn("ov-btn", overlayGo);
   btn("btn-end", tapOut);
   // Giving up counts as a wrong input: it adds rage and counts toward self-destruct.
-  // 3 skips per run. The Skip sign shows how many are left and goes dead when they're spent.
+  // 3 skips per run (Tab or the Skip sign). The lamps on the sign show how many are left; it goes dead when they're spent.
   const MAX_SKIPS = 3;
   const NO_SKIPS = ["No skips left. Face it, nerd.", "Out of skips. Out of excuses.", "Skip? With WHAT skips?", "Nope. You burned them all.", "No more running. Answer it."];
   function renderSkip() {
     const left = Math.max(0, MAX_SKIPS - ((S && S.skips) || 0)), b = $("btn-skip");
-    b.innerHTML = `Skip <span class="skip-left">${left}</span>`;
+    b.innerHTML = `Skip <kbd>Tab</kbd><span class="skip-pips" aria-hidden="true">${Array.from({ length: MAX_SKIPS }, (_, i) => `<i${i < left ? "" : ' class="used"'}></i>`).join("")}</span>`;
     b.classList.toggle("spent", !left);
     b.setAttribute("aria-label", left ? `Skip (${left} left)` : "Skip (none left)");
     b.setAttribute("aria-disabled", String(!left));
   }
-  btn("btn-skip", () => {
+  function skipRound() {
     if (locked || !S.running || !current) return;           // nothing to skip outside a live round
     if ((S.skips || 0) >= MAX_SKIPS) { setFeedback(rnd(NO_SKIPS), "bad", "laugh"); restartAnim($("btn-skip"), "denied"); return; }
     skipping = true; try { miss(true); } finally { skipping = false; }
     S.skips = (S.skips || 0) + 1;            // every skip this session ramps him up a tier
     renderSkip();
     if (!S.selfDestructed) { S.say = jab(RETREAT, S.skips - 1); S.sayCls = "bad"; S.sayFace = S.skips >= 3 ? "laugh" : "bored"; skipSwipe(); next(); restartAnim($("q-action"), "skip-in"); }
-  });
+  }
+  btn("btn-skip", skipRound);
   // skip: the old shortcut gets swiped off to the left, the next one slides in
   function skipSwipe() {
     const wrap = document.querySelector("#card .action-wrap"), a = $("q-action");
@@ -1985,7 +2004,7 @@
     renderKeys();
     $("study-try").className = "study-try";
     $("study-try").innerHTML = s.reserved
-      ? "Your browser grabs this one, so you can't try it here. Practise it in your IDE."
+      ? "Your browser or OS grabs this one, so you can't try it here. Practise it in your editor."
       : "Try it: press the shortcut now";
     const isFav = getFavs().has(s.id);
     $("study-fav").textContent = isFav ? "★ Favorite" : "☆ Favorite";
