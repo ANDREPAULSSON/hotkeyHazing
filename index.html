@@ -7,7 +7,7 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Bungee&family=Graduate&family=Yellowtail&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
 </head>
 <body data-tier="0" data-rage="0">
   <div id="grime" aria-hidden="true">
@@ -185,6 +185,7 @@
             </div>
             <button class="cap primary" id="ov-btn">Start</button>
             <button class="post-score" id="ov-post" type="button" hidden>POST SCORE</button>
+            <p class="cheese" id="ov-cheese" hidden></p>
             <div class="note">or press <kbd>Enter</kbd></div>
           </div>
         </div>
@@ -192,6 +193,7 @@
 
       <aside class="lb" id="lb" aria-label="High scores">
         <div class="lb-title">HIGH SCORES</div>
+        <button type="button" class="lb-expand" id="lb-expand" title="Show full scoreboard" aria-label="Show full scoreboard"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M9 2h5v5M14 2 9.5 6.5M7 14H2V9M2 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <ol class="lb-list" id="lb-list"></ol>
         <label class="lb-you" for="lb-name">
           <span class="lb-you-lbl">PLAYING AS</span>
@@ -272,7 +274,15 @@
     </section>
   </main>
 
+  <div class="lb-pop" id="lb-pop" hidden>
+    <div class="lbx" role="dialog" aria-modal="true" aria-labelledby="lbx-title">
+      <div class="lbx-title" id="lbx-title">HIGH SCORES</div>
+      <button type="button" class="lbx-close" id="lbx-close" aria-label="Close scoreboard">✕</button>
+      <ol class="lbx-list" id="lbx-list"></ol>
+    </div>
+  </div>
+
   <script src="js/shortcuts.js?v=4"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

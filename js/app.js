@@ -71,6 +71,7 @@
   let playerName = cleanName(pref("name")) || genName();
   pref("name", playerName);
   const BOARD_SIZE = 10, BOARD_SHOWN = 5;
+  const ORD = ["1ST", "2ND", "3RD", "4TH", "5TH"];             // later places are just nTH
   // Coach Chaz is always 1ST. Nobody gets near that score.
   const CHAZ_ENTRY = { n: "COACH CHAZ", s: 999999, m: "Every keymap · Zero strikes · Zero mercy", chaz: true };
   const Board = {
@@ -94,9 +95,36 @@
     ].filter(Boolean);
     return parts.join(" · ");
   }
+  // ----- expanded scoreboard: every kept score with the full set-up it was played with -----
+  function runDetails(e) {
+    if (e.chaz) return [["Keymap", "All of them"], ["Layout", "Blindfolded"], ["Category", "Your nightmares"]];
+    const km = (window.KEYMAPS || []).find(x => x.id === e.k), ly = (window.LAYOUTS || []).find(x => x.id === e.l);
+    const cat = e.c === undefined ? "Unknown" : e.c === "" ? "All" : e.c === "fav" ? "★ Favorites" : e.c;
+    return [["Keymap", km ? shortKm(km) : e.k || "Unknown"], ["Layout", ly ? SHORT[ly.id] || ly.name : e.l || "Unknown"], ["Category", cat]];
+  }
+  const playedOn = e => e.t ? new Date(e.t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  function openBoard() {
+    const ol = document.getElementById("lbx-list");
+    const rows = [CHAZ_ENTRY, ...Board.list()];
+    const el = (tag, cls, text, into) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; into.appendChild(n); return n; };
+    ol.replaceChildren();
+    rows.forEach((e, i) => {                                    // names / settings via textContent, never as HTML
+      const li = el("li", e.chaz ? "chaz" : "", "", ol);
+      el("b", "r", ORD[i] || `${i + 1}TH`, li);
+      const n = el("span", "n", e.n, li); if (playedOn(e)) el("small", "when", playedOn(e), n);
+      el("span", "s", e.s, li);
+      const dl = el("dl", "d", "", li);
+      runDetails(e).forEach(([k, v]) => { const d = el("div", "", "", dl); el("dt", "", k, d); el("dd", "", v, d); });
+    });
+    if (rows.length === 1) el("li", "none", "No challengers yet. Typical.", ol);
+    document.getElementById("lb-pop").hidden = false;
+    ol.scrollTop = 0;
+  }
+  const boardOpen = () => !document.getElementById("lb-pop").hidden;
+  const closeBoard = () => { document.getElementById("lb-pop").hidden = true; };
   function renderBoard(flashRank = 0) {
     const ol = document.getElementById("lb-list"); if (!ol) return;
-    const rows = [CHAZ_ENTRY, ...Board.list()].slice(0, BOARD_SHOWN), ORD = ["1ST", "2ND", "3RD", "4TH", "5TH"];
+    const rows = [CHAZ_ENTRY, ...Board.list()].slice(0, BOARD_SHOWN);
     ol.innerHTML = Array.from({ length: BOARD_SHOWN }, (_, i) => {
       const e = rows[i];
       return `<li class="${e ? (e.chaz ? "chaz" : "") : "empty"}${flashRank === i + 1 ? " fresh" : ""}"><b class="r">${ORD[i]}</b>` +
@@ -106,7 +134,7 @@
       const e = rows[i]; if (!e) return;
       li.querySelector(".n").textContent = e.n;
       const m = li.querySelector(".m"), txt = boardMeta(e);
-      m.textContent = txt; m.title = txt;
+      m.textContent = txt;
       if (!txt) m.remove();
     });
   }
@@ -684,6 +712,7 @@
   function next() {
     tok++;
     current = pick(); current = { ...current, alts: current.playAlts }; lastId = current.id;
+    if ($("cat-filter").value === "__fav") S.usedFav = true;        // (the Playbook can switch category mid-run)
     typed = []; missed = false; locked = false;
     $("card").classList.remove("correct", "wrong", "shake");
     $("q-cat").textContent = current.ctx ? `${current.cat} · ${current.ctx}` : current.cat;
@@ -1589,7 +1618,82 @@
     renderHUD();
   }
 
+  // ---------- dropdowns: the open list is ours (styled), the <select> underneath still holds the value ----------
+  let dd = null;                                                // { sel, box, items, cur }
+  const touchOnly = window.matchMedia && matchMedia("(pointer: coarse)").matches;   // phones keep their native picker
+  function closeMenu() { if (dd) { dd.box.remove(); dd = null; } }
+  function openMenu(sel) {
+    closeMenu();
+    if (sel.disabled) return;
+    const box = document.createElement("div"); box.id = "dd"; box.setAttribute("role", "listbox");
+    box.className = sel.matches('[data-pick="layout"]') ? "k-layout" : sel.matches('[data-pick="keymap"]') ? "k-keymap" : "k-cat";
+    if (!sel.closest("#view-play")) box.classList.add("paper");        // neon on Play, paper on Practice / Playbook
+    const items = [];
+    const add = (cls, text) => { const n = document.createElement("div"); n.className = cls; n.textContent = text; box.appendChild(n); return n; };
+    const option = o => {
+      const n = add(`dd-opt${o.selected ? " sel" : ""}${o.disabled ? " off" : ""}`, o.textContent);
+      n.setAttribute("role", "option"); n.setAttribute("aria-selected", String(o.selected)); n.title = o.title;
+      if (o.disabled) return;
+      const i = items.push({ n, value: o.value }) - 1;
+      n.addEventListener("mousemove", () => highlight(i));
+      n.addEventListener("click", () => choose(i));
+    };
+    [...sel.children].forEach(c => {
+      if (c.tagName !== "OPTGROUP") return option(c);
+      add("dd-group", c.label); [...c.children].forEach(option);
+    });
+    box.addEventListener("mousedown", e => e.preventDefault());
+    document.body.appendChild(box);
+    dd = { sel, box, items, cur: -1 };
+    // under the dropdown, or above it when there's more room there
+    const r = sel.getBoundingClientRect(), below = innerHeight - r.bottom - 12, above = r.top - 12;
+    const up = below < Math.min(box.scrollHeight + 4, 300) && above > below;
+    box.style.maxHeight = Math.min(300, up ? above : below) + "px";
+    box.style.minWidth = r.width + "px";
+    box.style.left = Math.max(8, Math.min(r.left, innerWidth - box.offsetWidth - 8)) + "px";
+    box.style.top = (up ? r.top - box.offsetHeight - 6 : r.bottom + 6) + "px";
+    highlight(Math.max(0, items.findIndex(it => it.value === sel.value)), true);
+  }
+  function highlight(i, scroll) {
+    if (!dd || !dd.items[i]) return;
+    dd.items[dd.cur]?.n.classList.remove("cur");
+    dd.cur = i; dd.items[i].n.classList.add("cur");
+    if (scroll) dd.items[i].n.scrollIntoView({ block: "nearest" });
+  }
+  function choose(i) {
+    const { sel, items } = dd, v = items[i].value;
+    closeMenu();
+    if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+  function menuKey(e) {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (step) highlight((dd.cur + step + dd.items.length) % dd.items.length, true);
+    else if (e.key === "Home" || e.key === "End") highlight(e.key === "Home" ? 0 : dd.items.length - 1, true);
+    else if ((e.key === "Enter" || e.key === " ") && dd.items[dd.cur]) choose(dd.cur);
+    else if (e.key === "Escape" || e.key === "Tab") closeMenu();
+  }
+  document.addEventListener("mousedown", e => {
+    if (dd && dd.box.contains(e.target)) return;
+    const sel = e.target.closest?.("select"), same = dd && dd.sel === sel;
+    closeMenu();
+    if (!sel || touchOnly || e.button !== 0) return;
+    e.preventDefault();                                        // no native popup, no stuck focus ring
+    if (!same) openMenu(sel);
+  }, true);
+  window.addEventListener("scroll", e => { if (dd && !dd.box.contains(e.target)) closeMenu(); }, true);
+  window.addEventListener("resize", closeMenu);
+  window.addEventListener("blur", closeMenu);
+
   function onKey(e) {
+    if (dd) { e.preventDefault(); e.stopPropagation(); return menuKey(e); }
+    if (!touchOnly && e.target?.matches?.("select") && ["Enter", " ", "ArrowDown", "ArrowUp"].includes(e.key)) {
+      e.preventDefault(); e.stopPropagation(); return openMenu(e.target);
+    }
+    if (boardOpen()) {                                           // scoreboard popover: Esc shuts it, nothing reaches the game
+      e.preventDefault(); e.stopPropagation();
+      if (e.key === "Escape") closeBoard();
+      return;
+    }
     if (e.target && e.target.matches && e.target.matches("input, textarea")) return;   // typing a name isn't a shortcut
     if (!$("view-study").classList.contains("hidden")) return studyKey(e);
     if ($("view-play").classList.contains("hidden")) return;
@@ -1652,6 +1756,7 @@
 
   // ---------- session start / end ----------
   function startSession() {
+    closeBoard(); closeMenu();
     newSession();
     S.running = true;
     ST.sessions++; saveStats();
@@ -1742,12 +1847,18 @@
     if (S.selfDestructed) { $("overlay").classList.add("is-hazed"); thump(.15); thump(.3); }
     // 10 wrong keys (not punching Chaz, not rage quit) with something on the board to show for it: offer to post the score
     const post = $("ov-post");
-    if (S.selfDestructed && !S.punchedOut && S.score > 0) {
-      pendingScore = S.score;
-      pendingMeta = { k: keymap.id, l: layout.id, c: catPick };
-      post.hidden = false; post.disabled = false; post.classList.remove("done");
+    if (S.selfDestructed && !S.punchedOut) {
+      // Favorites runs, and scores too weak to make the board, get the button struck out plus a gloat
+      const kept = Board.list(), weak = S.score <= 0 || (kept.length >= BOARD_SIZE && S.score <= kept[kept.length - 1].s);
+      const gloat = S.usedFav ? CHEESE_LINES : weak ? WEAK_LINES : null, played = $("cat-filter").value;
+      pendingScore = gloat ? 0 : S.score;
+      pendingMeta = { k: keymap.id, l: layout.id, c: played === "__fav" ? "fav" : played };
+      post.hidden = false; post.disabled = false; post.classList.remove("done", "denied");
+      post.classList.toggle("blocked", !!gloat);
+      post.setAttribute("aria-disabled", String(!!gloat));
       post.textContent = "POST SCORE";
       restartAnim(post, "post-in");
+      if (gloat) { $("ov-cheese").textContent = rnd(gloat); $("ov-cheese").hidden = false; }
     }
     newSession();
   }
@@ -1761,10 +1872,23 @@
     }).join("")}</div>`;
   }
 
+  const CHEESE_LINES = [
+    "Thought you could cheese the board with your little Favorites? You hand-picked the test and STILL got wrecked. This score dies with your dignity.",
+    "Favorites?! You rigged your own exam, you slimy little worm, and you STILL failed it. The board spits you out.",
+    "Aww, only the shortcuts you like? How precious. I fed your score to the shredder and enjoyed every second.",
+    "You built yourself a cheat deck and thought I wouldn't notice. I notice EVERYTHING. Your score is mine now. It's gone.",
+  ];
+  const WEAK_LINES = [
+    "THAT score? On MY leaderboard? I'd rather hang your sweaty gym socks up there.",
+    "Nobody wants to see that limp little number. The board has standards. You don't.",
+    "You didn't even make the bench. Hit the showers and take that pathetic score with you.",
+    "I've seen the water boy do better with his elbows. That score goes in the toilet, not on the board.",
+  ];
   function showOverlay(title, body, btn, isEnd = false) {
     $("overlay").classList.toggle("is-end", isEnd);   // end screen gets a compact layout
     $("overlay").classList.remove("is-hazed");
     $("ov-post").hidden = true;       // only the "hazed by wrong keys" screen offers POST SCORE
+    $("ov-cheese").hidden = true;
     $("ov-title").innerHTML = title;   // titles are our own fixed strings
     $("ov-body").innerHTML = body;
     // neon sign lettering: one letter's tube is half dead and stutters
@@ -1865,6 +1989,7 @@
   let pendingScore = 0, pendingMeta = {};
   $("ov-post").addEventListener("click", e => {
     const b = e.currentTarget; b.blur();
+    if (b.classList.contains("blocked")) { restartAnim(b, "denied"); sndLaugh(); return; }
     if (b.disabled || !pendingScore) return;
     const rank = Board.submit(playerName, pendingScore, pendingMeta);
     b.disabled = true; b.classList.add("done");
@@ -1876,6 +2001,9 @@
   });
   const overlayGo = () => $("overlay").classList.contains("is-hazed") ? readyScreen() : startSession();
   btn("ov-btn", overlayGo);
+  btn("lb-expand", openBoard);
+  btn("lbx-close", closeBoard);
+  $("lb-pop").addEventListener("click", e => { if (e.target === e.currentTarget) closeBoard(); });   // click the dim backdrop
   btn("btn-end", tapOut);
   // Giving up counts as a wrong input: it adds rage and counts toward self-destruct.
   // 3 skips per run (Tab or the Skip sign). The lamps on the sign show how many are left; it goes dead when they're spent.
