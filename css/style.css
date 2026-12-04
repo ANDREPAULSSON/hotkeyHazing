@@ -5864,9 +5864,7 @@ body.meltdown header, body.meltdown main, body.meltdown #decor { filter: graysca
 /* SERVED card: no roaming Chaz, the one in the box is the target */
 body:has(#view-play:not(.hidden) #overlay.is-hazed:not(.hidden)) #roam .chad { visibility: hidden; pointer-events: none; }
 #overlay.is-hazed .chad.end .chad-face { user-select: none; -webkit-user-drag: none; }   /* fist cursor: shared with the roaming Chaz, above */
-#view-play #overlay.is-hazed.is-ko #ov-title .hz-mad { font-size: 1.75em; }          /* a longer word: keep the card the same size */
 #view-play #overlay.is-hazed.is-ko .chad.end { margin-bottom: 26px; }          /* breathing room above TRY AGAIN */
-@media (max-width: 640px) { #view-play #overlay.is-hazed.is-ko #ov-title .hz-mad { font-size: 1.6em; } }
 
 /* strikes make him smugger, not angrier */
 .chad[data-face="taunt"] .chad-face:not(.talk) { animation: chaz-lean 1.3s ease-in-out infinite; }
@@ -5882,3 +5880,62 @@ body:has(#view-play:not(.hidden) #overlay.is-hazed:not(.hidden)) #roam .chad { v
 @keyframes md-say { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
 @keyframes md-say-shake { 50% { rotate: 3deg; scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) { #meltdown .md-say { animation: none; } }
+/* =====================================================================
+   WRECK CARDS: no headline, no locker. Chaz up top with his line, then one even stack.
+   HAZED = a slab of the shower from Game Over. SERVED = the dark spot where the beatdown happened.
+   ===================================================================== */
+#view-play #overlay.is-hazed #ov-title:empty { display: none; }
+#view-play #overlay.is-hazed .ov-deco > :not(.caution) { display: none !important; }
+#view-play #overlay.is-hazed .overlay-box::before { display: none; }
+#view-play #overlay.is-hazed .overlay-box {
+  max-width: 620px !important; padding: 26px 40px 34px !important; clip-path: none; border: 4px solid var(--outline); border-radius: 16px; transform-origin: 50% 50%;
+  box-shadow: 9px 10px 0 var(--outline), inset 0 0 50px rgba(11, 20, 36, .22); animation: wreck-drop .6s cubic-bezier(.3, 1.4, .5, 1) both;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='150' viewBox='0 0 110 150'%3E%3Cpath d='M0 22 H40 V34' fill='none' stroke='%230b1424' stroke-width='13'/%3E%3Cpath d='M0 22 H40 V34' fill='none' stroke='%23c3ccd6' stroke-width='6'/%3E%3Cpath d='M28 32 h24 l15 23 h-54z' fill='%23c3ccd6' stroke='%230b1424' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 64 l-14 70 M32 66 l-5 82 M46 66 l5 76 M60 64 l16 70' stroke='%234fb0ff' stroke-width='4' stroke-linecap='round' stroke-dasharray='11 9' opacity='.75'/%3E%3C/svg%3E") 6px 4px / 92px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='170' viewBox='0 0 130 170'%3E%3Cg fill='%238e1220'%3E%3Cpath d='M40 30 q22 -22 38 -2 q30 -4 24 22 q20 18 -6 30 q0 26 -26 16 q-22 18 -30 -8 q-30 -4 -14 -26 q-12 -22 14 -32z'/%3E%3Ccircle cx='112' cy='26' r='7'/%3E%3Ccircle cx='16' cy='104' r='5'/%3E%3Ccircle cx='108' cy='104' r='4'/%3E%3Ccircle cx='70' cy='8' r='4'/%3E%3Cpath d='M48 86 q2 36 -3 54 a7 8 0 1 0 13 0 q-4 -22 0 -52z M76 92 q2 18 -1 30 a4 5 0 1 0 8 0 q-3 -14 -1 -30z'/%3E%3C/g%3E%3Cellipse cx='55' cy='36' rx='9' ry='6' fill='%23d2475a' opacity='.7'/%3E%3C/svg%3E") calc(100% - 4px) 46% / var(--blood-w, 104px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='120' viewBox='0 0 150 120'%3E%3Cg fill='none' stroke='%236f7a88' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 70 L38 62 L52 40 L86 36 L98 10 M52 40 L66 74 L100 82 L112 112 M66 74 L44 104 M86 36 L132 50'/%3E%3C/g%3E%3Cpath d='M52 40 L86 36 L66 74z' fill='%239aa3ad'/%3E%3C/svg%3E") -8px 74% / 130px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40' viewBox='0 0 90 40'%3E%3Cellipse cx='45' cy='20' rx='38' ry='14' fill='%23c3ccd6' stroke='%230b1424' stroke-width='4'/%3E%3Cpath d='M24 15 h42 M20 21 h50 M28 27 h34' stroke='%230b1424' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") calc(100% - 20px) calc(100% - 8px) / 74px no-repeat,
+    radial-gradient(ellipse 62% 13% at 62% 101%, rgba(255, 205, 20, .85) 0 60%, rgba(255, 205, 20, .35) 82%, transparent 100%),
+    radial-gradient(ellipse 22% 9% at 12% 99%, rgba(255, 205, 20, .7) 0 55%, transparent 100%),
+    linear-gradient(180deg, transparent 62%, rgba(107, 90, 52, .26)),
+    repeating-linear-gradient(90deg, #9fadbf 0 2px, #f4f7fa 2px 4px, transparent 4px 56px),
+    repeating-linear-gradient(180deg, #9fadbf 0 2px, #f4f7fa 2px 4px, transparent 4px 40px),
+    linear-gradient(180deg, #e3eaf1, #d3dde8 55%, #b4c1d0) !important;
+}
+@keyframes wreck-drop {
+  0% { transform: translateY(-70vh) rotate(-12deg); }
+  60% { transform: translateY(8px) rotate(.5deg) scale(1.02, .96); }
+  100% { transform: rotate(-1.2deg); }
+}
+#view-play #overlay.is-hazed.is-ko .overlay-box {
+  border-color: #050000; box-shadow: 9px 10px 0 #050000, 0 0 40px rgba(190, 0, 18, .55), inset 0 0 90px #000;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='110' viewBox='0 0 260 110'%3E%3Cpath fill='%238c0512' d='M0 0 H260 V14 q-14 2 -16 20 q-1 34 -9 34 t-8 -32 q-2 -16 -18 -14 q-16 2 -17 40 q-1 46 -11 46 t-10 -48 q-1 -30 -22 -30 q-18 0 -20 16 q-2 20 -9 20 t-8 -22 q-2 -18 -24 -16 q-14 1 -16 28 q-1 28 -9 28 t-9 -32 q-2 -24 -20 -24 q-14 0 -19 -6z'/%3E%3C/svg%3E") left top / 260px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='150' viewBox='0 0 170 150'%3E%3Cg fill='%23e0101f'%3E%3Cpath d='M20 6 Q70 60 150 128 Q62 78 20 6z M52 2 Q104 48 166 100 Q94 62 52 2z M4 36 Q48 90 112 144 Q40 104 4 36z'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 20px) 78% / 150px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='100' viewBox='0 0 120 100'%3E%3Cg fill='%23a80a18'%3E%3Cpath d='M36 24 q20 -18 34 -2 q28 -2 20 20 q16 18 -10 26 q-4 22 -26 12 q-22 14 -28 -8 q-26 -6 -10 -22 q-8 -20 20 -26z'/%3E%3Ccircle cx='104' cy='18' r='6'/%3E%3Ccircle cx='12' cy='78' r='5'/%3E%3Ccircle cx='100' cy='84' r='7'/%3E%3Ccircle cx='56' cy='94' r='3'/%3E%3C/g%3E%3C/svg%3E") -14px 56% / 112px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='50' viewBox='0 0 120 50'%3E%3Cg stroke='%23f3d6da' stroke-width='3' stroke-linecap='round' opacity='.38'%3E%3Cpath d='M10 8 l2 34 M22 7 l-1 35 M34 9 l2 33 M46 8 l-2 34 M2 34 L56 14 M74 9 l1 33 M86 8 l-2 34 M98 10 l2 31 M110 8 l-1 34'/%3E%3C/g%3E%3C/svg%3E") 22px calc(100% - 14px) / 104px no-repeat,
+    radial-gradient(ellipse 58% 46% at 50% 30%, rgba(214, 12, 30, .62), transparent 100%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .55) 0 3px, transparent 3px 46px),
+    linear-gradient(180deg, #2c060c, #17030a 60%, #080104) !important;
+}
+#view-play #overlay.is-hazed .hz-why { padding: 6px 12px 5px; color: #fff; background: var(--outline); border: 0; border-radius: 4px; rotate: -1.5deg; }
+#view-play #overlay.is-hazed.is-ko .hz-why { background: #050000; box-shadow: 0 0 14px rgba(255, 20, 40, .8); }
+/* one even rhythm: every block sits the same distance from the next */
+#view-play #overlay.is-hazed #ov-body { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+#view-play #overlay.is-hazed #ov-body > * { margin: 0 !important; }
+#view-play #overlay.is-hazed .chad.end { align-items: center; max-width: 430px; }
+#view-play #overlay.is-hazed .chad.end .chad-face { width: 76px; }
+#view-play #overlay.is-hazed.is-ko .chad.end { margin-bottom: 4px !important; }
+#view-play #overlay.is-hazed #ov-body .summary { justify-content: center; }
+#view-play #overlay.is-hazed #ov-body .summary div { background: rgba(11, 20, 36, .88); border-color: var(--outline); }
+#view-play #overlay.is-hazed .cap.primary { margin: 26px auto 0 !important; transform-origin: 50% 50% !important; }
+#view-play #overlay.is-hazed #ov-post:not([hidden]) { margin: 24px auto 0; }
+#view-play #overlay.is-hazed #overlay .cheese, #view-play #overlay.is-hazed .cheese { margin: 20px auto 0; }
+/* tape tucked right into the corner, out of Chaz's way */
+#view-play #overlay.is-hazed .ov-deco .caution { left: auto; right: -84px; top: 24px; bottom: auto; width: 250px; overflow: hidden; transform: rotate(38deg); font-size: 11px; }
+@media (max-width: 640px) {
+  #view-play #overlay.is-hazed .overlay-box { padding: 50px 18px 30px !important; --blood-w: 0px; }     /* no room beside the stats */
+  #view-play #overlay.is-hazed .chad.end .chad-face { width: 66px; }
+  #view-play #overlay.is-hazed .ov-deco .caution { right: -92px; top: 15px; width: 230px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { #view-play #overlay.is-hazed .overlay-box { animation: none; transform: rotate(-1.2deg); } }

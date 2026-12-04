@@ -2236,7 +2236,7 @@
     if (!S.running) return;
     tok++;
     const acc = S.total ? S.right / S.total : 0;
-    const title = S.selfDestructed ? `<span class="ov-pre">You got</span> <span class="hz-word hz-mad">${S.punchedOut ? "SERVED." : "HAZED."}</span>` : !S.total ? "QUIT ALREADY?!" : S.peak >= 70 ? "TOTAL MELTDOWN" :
+    const title = S.selfDestructed ? "" : !S.total ? "QUIT ALREADY?!" : S.peak >= 70 ? "TOTAL MELTDOWN" :
       acc === 1 ? "SUSPICIOUSLY CALM" : acc >= .8 ? "BARELY CONTAINED" : "RAGE QUIT";
     const summary = S.total ? `
       <div class="summary">
@@ -2245,7 +2245,7 @@
         <div><b>${S.right}/${S.total}</b><span>correct</span></div>
       </div>` : "";
     const why = S.selfDestructed
-      ? `<p class="note hz-why">${S.punchedOut ? "hit chaz, get a drink" : "10 strikes · locker trashed"}</p>` : "";
+      ? `<p class="note hz-why">${S.punchedOut ? "hit chaz, get a drink" : "10 strikes · game over"}</p>` : "";
     const newRec = [S.newHiScore && `score ${S.score}`, S.newHiCombo && `combo ${S.best}`].filter(Boolean);
     const recLine = newRec.length
       ? `<p class="new-rec">NEW RECORD! ${newRec.join(" · ")}</p>`
@@ -2254,7 +2254,7 @@
       acc === 1 ? END_LINES.perfect : acc >= .8 ? END_LINES.good : END_LINES.bad;
     const verdictText = S.punchedOut ? "Hit me again. I dare you."
       : Array.isArray(verdict[0]) ? verdict[0][heat()] : verdict[0];
-    showOverlay(title, why + chadSays(verdictText, S.punchedOut ? "psycho" : verdict[1]) + summary + recLine, S.selfDestructed ? "TRY AGAIN" : "INSERT COIN", true);
+    showOverlay(title, chadSays(verdictText, S.punchedOut ? "psycho" : verdict[1]) + why + summary + recLine, S.selfDestructed ? "TRY AGAIN" : "INSERT COIN", true);
     if (S.selfDestructed) {
       $("overlay").classList.add("is-hazed"); thump(.15); thump(.3);
       $("overlay").classList.toggle("is-ko", !!S.punchedOut);          // laid out by Chaz, not hazed by the game
